@@ -821,11 +821,17 @@
             margin-top: 3px;
         }
 
-        body.simple-view .example:not(:first-child) {
+        /* Chỉ ẩn ví dụ thứ 2 ở phần meaning, không ẩn trong simple-examples-content */
+        body.simple-view .card-content > .example:not(:first-child) {
             display: none !important;
         }
 
         body.simple-view .examples-section.show-all .example {
+            display: block !important;
+        }
+
+        /* Luôn hiển thị tất cả ví dụ trong simple-examples-content */
+        body.simple-view .simple-examples-content .example {
             display: block !important;
         }
 
@@ -1080,10 +1086,24 @@
             word-wrap: break-word;
             overflow-wrap: break-word;
             width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .definition[onclick] {
+            cursor: pointer;
+        }
+
+        .definition[onclick]:hover {
+            color: #b45309;
+            transform: translateX(2px);
         }
 
         body.dark-mode .definition {
             color: #fbbf24;
+        }
+
+        body.dark-mode .definition[onclick]:hover {
+            color: #fcd34d;
         }
 
         .definition::before {
@@ -4357,7 +4377,7 @@
                                         ${isFavorite ? '❤️' : '🤍'}
                                     </button>
                                 </div>
-                                ${word.definition ? `<div class="definition">${word.definition}</div>` : ''}
+                                ${word.definition ? `<div class="definition" onclick="speakChinese('${word.definition.replace(/'/g, "\\'")}')" style="cursor: pointer;">${word.definition}</div>` : ''}
                             </div>
                         </div>
                         
@@ -4381,7 +4401,7 @@
                         
                         <!-- Nội dung chi tiết cho simple view -->
                         <div class="simple-detail-content" data-chinese="${word.chinese}">
-                            ${word.definition ? `<div class="definition">${word.definition}</div>` : ''}
+                            ${word.definition ? `<div class="definition" onclick="speakChinese('${word.definition.replace(/'/g, "\\'")}')" style="cursor: pointer;">${word.definition}</div>` : ''}
                             ${synonyms.length > 0 ? `
                                 <div class="synonyms">
                                     <div class="synonyms-label">Từ đồng nghĩa</div>
@@ -6487,7 +6507,9 @@
             const word = allWords.find(w => w.chinese === synonymText);
             
             if (!word) {
-                // Không có dữ liệu, không làm gì
+                // Không có dữ liệu, phát âm tiếng Trung
+                playClick();
+                speakChinese(synonymText);
                 return;
             }
             
@@ -6594,6 +6616,96 @@
                     } else if (storySection) {
                         storySection.classList.add('show');
                         this.textContent = '📖 Ẩn câu chuyện';
+                    }
+                });
+            }
+            
+            // Detail button for simple view
+            const detailBtn = card.querySelector('.detail-btn-simple');
+            if (detailBtn) {
+                detailBtn.addEventListener('click', function(e) {
+                    playClick();
+                    e.stopPropagation();
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    if (detailContent) {
+                        const isActive = detailContent.classList.contains('active');
+                        if (isActive) {
+                            detailContent.classList.remove('active');
+                            this.textContent = '📋 Chi tiết';
+                        } else {
+                            if (exampleContent) exampleContent.classList.remove('active');
+                            if (storyContent) storyContent.classList.remove('active');
+                            detailContent.classList.add('active');
+                            this.textContent = '📂 Ẩn';
+                            
+                            const exampleBtn = card.querySelector('.example-btn-simple');
+                            const storyBtnSimple = card.querySelector('.story-btn-simple');
+                            if (exampleBtn) exampleBtn.textContent = '💡 Ví dụ';
+                            if (storyBtnSimple) storyBtnSimple.textContent = '📚 Câu chuyện';
+                        }
+                    }
+                });
+            }
+            
+            // Example button for simple view
+            const exampleBtn = card.querySelector('.example-btn-simple');
+            if (exampleBtn) {
+                exampleBtn.addEventListener('click', function(e) {
+                    playClick();
+                    e.stopPropagation();
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    if (exampleContent) {
+                        const isActive = exampleContent.classList.contains('active');
+                        if (isActive) {
+                            exampleContent.classList.remove('active');
+                            this.textContent = '💡 Ví dụ';
+                        } else {
+                            if (detailContent) detailContent.classList.remove('active');
+                            if (storyContent) storyContent.classList.remove('active');
+                            exampleContent.classList.add('active');
+                            this.textContent = '💡 Ẩn';
+                            
+                            const detailBtn = card.querySelector('.detail-btn-simple');
+                            const storyBtnSimple = card.querySelector('.story-btn-simple');
+                            if (detailBtn) detailBtn.textContent = '📋 Chi tiết';
+                            if (storyBtnSimple) storyBtnSimple.textContent = '📚 Câu chuyện';
+                        }
+                    }
+                });
+            }
+            
+            // Story button for simple view
+            const storyBtnSimple = card.querySelector('.story-btn-simple');
+            if (storyBtnSimple) {
+                storyBtnSimple.addEventListener('click', function(e) {
+                    playClick();
+                    e.stopPropagation();
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    if (storyContent) {
+                        const isActive = storyContent.classList.contains('active');
+                        if (isActive) {
+                            storyContent.classList.remove('active');
+                            this.textContent = '📚 Câu chuyện';
+                        } else {
+                            if (detailContent) detailContent.classList.remove('active');
+                            if (exampleContent) exampleContent.classList.remove('active');
+                            storyContent.classList.add('active');
+                            this.textContent = '📖 Ẩn';
+                            
+                            const detailBtn = card.querySelector('.detail-btn-simple');
+                            const exampleBtnSimple = card.querySelector('.example-btn-simple');
+                            if (detailBtn) detailBtn.textContent = '📋 Chi tiết';
+                            if (exampleBtnSimple) exampleBtnSimple.textContent = '💡 Ví dụ';
+                        }
                     }
                 });
             }
