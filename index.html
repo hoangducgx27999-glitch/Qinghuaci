@@ -137,7 +137,7 @@
             top: 0;
             left: 0;
             right: 0;
-            z-index: 100;
+            z-index: 1000;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
         }
 
@@ -168,6 +168,7 @@
             text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4),
                         0 6px 20px rgba(30, 58, 138, 0.3);
             animation: float 3s ease-in-out infinite;
+            pointer-events: none;
         }
 
         body.dark-mode .title-pill {
@@ -3465,12 +3466,21 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: none;
-            z-index: 101;
+            z-index: 1001;
+            pointer-events: auto !important;
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0.3);
+            touch-action: manipulation;
         }
 
         .user-avatar-container:hover {
-            transform: scale(1.1);
-            box-shadow: none;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+            filter: brightness(1.2);
+        }
+
+        .user-avatar-container:active {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
         }
 
         .header-avatar {
@@ -6507,9 +6517,44 @@
             const word = allWords.find(w => w.chinese === synonymText);
             
             if (!word) {
-                // Không có dữ liệu, phát âm tiếng Trung
+                // Không có dữ liệu, phát âm tiếng Trung với visual feedback
                 playClick();
+                
+                // Tạo thông báo tạm thời
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: rgba(30, 58, 138, 0.95);
+                    color: white;
+                    padding: 20px 30px;
+                    border-radius: 15px;
+                    font-size: 18px;
+                    z-index: 10000;
+                    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+                    backdrop-filter: blur(10px);
+                `;
+                toast.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">🔊</div>
+                        <div style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">${synonymText}</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Đang phát âm...</div>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                // Phát âm
                 speakChinese(synonymText);
+                
+                // Xóa toast sau 2 giây
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2000);
+                
                 return;
             }
             
@@ -7015,16 +7060,24 @@ const emojiSelector = document.getElementById('emojiSelector');
 
 // Open auth modal
 window.openAuthModal = function() {
+    console.log('🔵 Opening auth modal...');
     authModal.classList.add('active');
+    console.log('✅ Auth modal opened');
 };
 
 // Close auth modal
 window.closeAuthModal = function() {
+    console.log('🔴 Closing auth modal...');
     authModal.classList.remove('active');
 };
 
-// Click avatar to open modal
-userAvatarContainer.addEventListener('click', openAuthModal);
+// Click avatar to open modal - với nhiều layer bảo vệ
+userAvatarContainer.addEventListener('click', function(e) {
+    console.log('👆 Avatar clicked!');
+    e.preventDefault();
+    e.stopPropagation();
+    openAuthModal();
+}, true); // Sử dụng capture phase để chắc chắn bắt được event
 
 // Google Login
 googleLoginBtn.addEventListener('click', async () => {
