@@ -584,17 +584,87 @@
         body.simple-view .buttons-row,
         body.simple-view .tags-row,
         body.simple-view .expanded-content,
-        body.simple-view .story-section {
+        body.simple-view .story-section,
+        body.simple-view .simple-detail-content,
+        body.simple-view .simple-examples-content,
+        body.simple-view .simple-story-content {
             display: none !important;
         }
 
-        /* Nút chi tiết trong simple view */
-        body.simple-view .detail-btn-simple {
-            display: inline-flex !important;
+        /* Hiển thị khi active */
+        body.simple-view .simple-detail-content.active,
+        body.simple-view .simple-examples-content.active,
+        body.simple-view .simple-story-content.active {
+            display: block !important;
+            margin-top: 8px;
+            padding: 8px;
+            background: rgba(30, 58, 138, 0.05);
+            border-radius: 8px;
+            animation: slideDown 0.3s ease;
         }
 
-        .detail-btn-simple {
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark-mode .simple-detail-content.active,
+        body.dark-mode .simple-examples-content.active,
+        body.dark-mode .simple-story-content.active {
+            background: rgba(96, 165, 250, 0.08);
+        }
+
+        /* Style cho nội dung trong simple view */
+        body.simple-view .simple-detail-content .definition {
+            display: block !important;
+            font-size: 14px !important;
+            margin-bottom: 8px;
+        }
+
+        body.simple-view .simple-detail-content .synonyms {
+            display: block !important;
+        }
+
+        body.simple-view .simple-detail-content .tags-row {
+            display: flex !important;
+            margin-bottom: 0;
+        }
+
+        body.simple-view .simple-examples-content .examples-section {
+            margin-top: 0;
+        }
+
+        body.simple-view .simple-examples-content .example {
+            display: block !important;
+        }
+
+        body.simple-view .simple-story-content .story-title,
+        body.simple-view .simple-story-content .story-content {
+            display: block !important;
+        }
+
+        /* Nút chi tiết trong simple view */
+        body.simple-view .simple-buttons-group {
+            display: flex !important;
+        }
+
+        .simple-buttons-group {
             display: none;
+            gap: 6px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .detail-btn-simple,
+        .example-btn-simple,
+        .story-btn-simple {
+            display: inline-flex;
             align-items: center;
             gap: 4px;
             background: linear-gradient(135deg, #1e3a8a, #1e40af);
@@ -607,21 +677,44 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
-            margin-top: 4px;
         }
 
-        .detail-btn-simple:hover {
+        .example-btn-simple {
+            background: linear-gradient(135deg, #0891b2, #06b6d4);
+        }
+
+        .story-btn-simple {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .detail-btn-simple:hover,
+        .example-btn-simple:hover,
+        .story-btn-simple:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(30, 58, 138, 0.4);
         }
 
-        .detail-btn-simple:active {
+        .detail-btn-simple:active,
+        .example-btn-simple:active,
+        .story-btn-simple:active {
             transform: scale(0.95);
         }
 
         body.dark-mode .detail-btn-simple {
             background: linear-gradient(135deg, #60a5fa, #3b82f6);
             color: #0f172a;
+            font-weight: 700;
+        }
+
+        body.dark-mode .example-btn-simple {
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        body.dark-mode .story-btn-simple {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
             font-weight: 700;
         }
 
@@ -4193,9 +4286,62 @@
                         
                         <div class="meaning">${word.meaning || ''}</div>
                         
-                        <button class="detail-btn-simple" data-chinese="${word.chinese}">
-                            Chi tiết
-                        </button>
+                        <div class="simple-buttons-group">
+                            <button class="detail-btn-simple" data-chinese="${word.chinese}">
+                                📋 Chi tiết
+                            </button>
+                            ${(word.example1 || word.example2) ? `
+                                <button class="example-btn-simple" data-chinese="${word.chinese}">
+                                    💡 Ví dụ
+                                </button>
+                            ` : ''}
+                            ${word.story ? `
+                                <button class="story-btn-simple" data-chinese="${word.chinese}">
+                                    📚 Câu chuyện
+                                </button>
+                            ` : ''}
+                        </div>
+                        
+                        <!-- Nội dung chi tiết cho simple view -->
+                        <div class="simple-detail-content" data-chinese="${word.chinese}">
+                            ${word.definition ? `<div class="definition">${word.definition}</div>` : ''}
+                            ${synonyms.length > 0 ? `
+                                <div class="synonyms">
+                                    <div class="synonyms-label">Từ đồng nghĩa</div>
+                                    <div class="synonym-list">
+                                        ${synonyms.map(syn => `<span class="synonym-item" onclick="showSynonymCard('${syn.replace(/'/g, "\\'")}')">${syn}</span>`).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${(word.frequency || word.structure) ? `
+                                <div class="tags-row">
+                                    <div class="tags-list">
+                                        ${word.frequency ? `<span class="tag frequency">${frequencyIcon} ${word.frequency}</span>` : ''}
+                                        ${word.structure ? `<span class="tag structure">${word.structure}</span>` : ''}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        <!-- Nội dung ví dụ cho simple view -->
+                        ${(word.example1 || word.example2) ? `
+                            <div class="simple-examples-content" data-chinese="${word.chinese}">
+                                <div class="examples-section">
+                                    ${word.example1 ? `<div class="example">${formatExample(word.example1)}</div>` : ''}
+                                    ${word.example2 ? `<div class="example">${formatExample(word.example2)}</div>` : ''}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <!-- Nội dung câu chuyện cho simple view -->
+                        ${word.story ? `
+                            <div class="simple-story-content" data-chinese="${word.chinese}">
+                                <div class="story-title">Câu chuyện thành ngữ</div>
+                                <div class="story-content speak-vietnamese" data-story="${word.story.replace(/"/g, '&quot;')}" style="cursor: pointer;">
+                                    ${word.story}
+                                </div>
+                            </div>
+                        ` : ''}
                         
                         ${synonyms.length > 0 ? `
                             <div class="synonyms">
@@ -4312,7 +4458,113 @@
                     playClick();
                     e.stopPropagation();
                     const chinese = this.getAttribute('data-chinese');
-                    showDetailModal(chinese);
+                    const card = this.closest('.word-card');
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    // Toggle detail content
+                    if (detailContent) {
+                        const isActive = detailContent.classList.contains('active');
+                        if (isActive) {
+                            detailContent.classList.remove('active');
+                            this.textContent = '📋 Chi tiết';
+                        } else {
+                            // Ẩn các phần khác
+                            if (exampleContent) exampleContent.classList.remove('active');
+                            if (storyContent) storyContent.classList.remove('active');
+                            
+                            // Hiện phần detail
+                            detailContent.classList.add('active');
+                            this.textContent = '📂 Ẩn';
+                            
+                            // Reset text các nút khác
+                            const exampleBtn = card.querySelector('.example-btn-simple');
+                            const storyBtn = card.querySelector('.story-btn-simple');
+                            if (exampleBtn) exampleBtn.textContent = '💡 Ví dụ';
+                            if (storyBtn) storyBtn.textContent = '📚 Câu chuyện';
+                        }
+                    }
+                });
+            });
+
+            // Example buttons cho simple view
+            const exampleBtns = document.querySelectorAll('.example-btn-simple');
+            exampleBtns.forEach(btn => {
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                
+                newBtn.addEventListener('click', function(e) {
+                    playClick();
+                    e.stopPropagation();
+                    const chinese = this.getAttribute('data-chinese');
+                    const card = this.closest('.word-card');
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    // Toggle example content
+                    if (exampleContent) {
+                        const isActive = exampleContent.classList.contains('active');
+                        if (isActive) {
+                            exampleContent.classList.remove('active');
+                            this.textContent = '💡 Ví dụ';
+                        } else {
+                            // Ẩn các phần khác
+                            if (detailContent) detailContent.classList.remove('active');
+                            if (storyContent) storyContent.classList.remove('active');
+                            
+                            // Hiện phần example
+                            exampleContent.classList.add('active');
+                            this.textContent = '💡 Ẩn';
+                            
+                            // Reset text các nút khác
+                            const detailBtn = card.querySelector('.detail-btn-simple');
+                            const storyBtn = card.querySelector('.story-btn-simple');
+                            if (detailBtn) detailBtn.textContent = '📋 Chi tiết';
+                            if (storyBtn) storyBtn.textContent = '📚 Câu chuyện';
+                        }
+                    }
+                });
+            });
+
+            // Story buttons cho simple view
+            const simpleStoryBtns = document.querySelectorAll('.story-btn-simple');
+            simpleStoryBtns.forEach(btn => {
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                
+                newBtn.addEventListener('click', function(e) {
+                    playClick();
+                    e.stopPropagation();
+                    const chinese = this.getAttribute('data-chinese');
+                    const card = this.closest('.word-card');
+                    const detailContent = card.querySelector('.simple-detail-content');
+                    const exampleContent = card.querySelector('.simple-examples-content');
+                    const storyContent = card.querySelector('.simple-story-content');
+                    
+                    // Toggle story content
+                    if (storyContent) {
+                        const isActive = storyContent.classList.contains('active');
+                        if (isActive) {
+                            storyContent.classList.remove('active');
+                            this.textContent = '📚 Câu chuyện';
+                        } else {
+                            // Ẩn các phần khác
+                            if (detailContent) detailContent.classList.remove('active');
+                            if (exampleContent) exampleContent.classList.remove('active');
+                            
+                            // Hiện phần story
+                            storyContent.classList.add('active');
+                            this.textContent = '📖 Ẩn';
+                            
+                            // Reset text các nút khác
+                            const detailBtn = card.querySelector('.detail-btn-simple');
+                            const exampleBtn = card.querySelector('.example-btn-simple');
+                            if (detailBtn) detailBtn.textContent = '📋 Chi tiết';
+                            if (exampleBtn) exampleBtn.textContent = '💡 Ví dụ';
+                        }
+                    }
                 });
             });
             
@@ -6510,12 +6762,12 @@
             <h3>👨‍💻 Nhà phát triển</h3>
             <div class="dev-name">⚜️ 青花瓷典 ⚜️</div>
             <p>📱 <strong>Zalo:</strong> 0343767940</p>
-            <p>📧 <strong>Email:</strong> <a href="mailto:qinghuacidian@gmail.com">qinghuacidian@gmail.com</a></p>
+            <p>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection#691800070e011c080a000d000807290e04080005470a0604"><span class="__cf_email__" data-cfemail="f180989f9699849092989598909fb1969c90989ddf929e9c">[email&#160;protected]</span></a></p>
         </div>
     </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
   getAuth,
@@ -6738,15 +6990,4 @@ onAuthStateChanged(auth, (user) => {
         loggedOutState.style.display = 'block';
         loggedInState.style.display = 'none';
         
-        // 🔥 FIX: Reload word list khi logout để áp dụng giới hạn 100 từ
-        if (typeof displayWords === 'function' && typeof allWords !== 'undefined') {
-            displayWords(allWords, currentPage || 1);
-        }
-        
-        console.log('User logged out');
-    }
-});
-</script>
-
-</body>
-</html>
+        // 🔥 FIX: Reload word list khi logout để áp dụng giới
