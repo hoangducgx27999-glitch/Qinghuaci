@@ -3788,7 +3788,7 @@
         <div class="header" id="header">
             <!-- Title Pill + Settings Buttons -->
             <div class="title-container">
-                <div class="user-avatar-container" id="userAvatarContainer" onclick="openAuthModal()">
+                <div class="user-avatar-container" id="userAvatarContainer">
                     <img id="headerAvatar" class="header-avatar" src="" alt="Avatar" style="display:none;">
                     <span id="defaultIcon" class="default-icon">🐼</span>
                     <span id="vipBadge" class="vip-badge" style="display:none;">VIP</span>
@@ -7011,6 +7011,10 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+// 🚀 ĐỢI DOM LOAD XONG - ĐÂY LÀ KEY FIX!
+window.addEventListener('DOMContentLoaded', function() {
+console.log('🎯 DOM Content Loaded - Starting Auth Init');
+
 // Firebase config
 const firebaseConfig = {
   apiKey: "AIzaSyClwIV_A77rzpk_aOxCGF_sSqVGoMvqTls",
@@ -7058,26 +7062,51 @@ const nonVipMessage = document.getElementById('nonVipMessage');
 const vipMessage = document.getElementById('vipMessage');
 const emojiSelector = document.getElementById('emojiSelector');
 
+// 🔍 DEBUG: Kiểm tra elements có tồn tại không
+console.log('🔍 Element Check:', {
+    avatar: !!userAvatarContainer,
+    modal: !!authModal,
+    loginBtn: !!googleLoginBtn
+});
+
 // Open auth modal
 window.openAuthModal = function() {
     console.log('🔵 Opening auth modal...');
-    authModal.classList.add('active');
-    console.log('✅ Auth modal opened');
+    console.log('Modal element:', authModal);
+    console.log('Modal classes before:', authModal ? authModal.className : 'NULL');
+    
+    if (authModal) {
+        authModal.classList.add('active');
+        console.log('Modal classes after:', authModal.className);
+        console.log('✅ Auth modal opened!');
+    } else {
+        console.error('❌ AUTH MODAL IS NULL!');
+    }
 };
 
 // Close auth modal
 window.closeAuthModal = function() {
     console.log('🔴 Closing auth modal...');
-    authModal.classList.remove('active');
+    if (authModal) {
+        authModal.classList.remove('active');
+    }
 };
 
-// Click avatar to open modal - với nhiều layer bảo vệ
-userAvatarContainer.addEventListener('click', function(e) {
-    console.log('👆 Avatar clicked!');
-    e.preventDefault();
-    e.stopPropagation();
-    openAuthModal();
-}, true); // Sử dụng capture phase để chắc chắn bắt được event
+// Click avatar to open modal - VỚI NULL CHECK
+if (userAvatarContainer) {
+    console.log('✅ Setting up avatar click listener...');
+    
+    userAvatarContainer.addEventListener('click', function(e) {
+        console.log('👆 AVATAR CLICKED!!! 🎉');
+        e.preventDefault();
+        e.stopPropagation();
+        openAuthModal();
+    }, true);
+    
+    console.log('✅ Avatar listener added successfully!');
+} else {
+    console.error('❌ userAvatarContainer NOT FOUND!');
+}
 
 // Google Login
 googleLoginBtn.addEventListener('click', async () => {
@@ -7219,17 +7248,15 @@ onAuthStateChanged(auth, (user) => {
             displayWords(allWords, currentPage || 1);
         }
         
-        console.log('User logged in:', user.email, 'VIP:', isVIP);
-    } else {
-        // User is logged out
-        window.isUserVIP = false;
-        
-        headerAvatar.style.display = 'none';
-        defaultIcon.style.display = 'block';
-        defaultIcon.textContent = '🐼';
-        vipBadge.style.display = 'none';
-        
-        loggedOutState.style.display = 'block';
-        loggedInState.style.display = 'none';
-        
-        // 🔥 FIX: Reload word list khi logout để áp dụng giới
+        // 🔥 FIX: Reload word list khi logout để áp dụng giới hạn Free
+        if (typeof displayWords === 'function' && typeof allWords !== 'undefined') {
+            displayWords(allWords, currentPage || 1);
+        }
+    }
+});
+
+}); // End of DOMContentLoaded
+
+</script>
+</body>
+</html>
