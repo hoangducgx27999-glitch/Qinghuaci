@@ -578,13 +578,24 @@
             padding: 2px 6px !important;
         }
 
+        /* Ẩn các phần simple content ở chế độ xem thường */
+        .simple-detail-content,
+        .simple-examples-content,
+        .simple-story-content {
+            display: none !important;
+        }
+
         body.simple-view .definition,
         body.simple-view .synonyms,
         body.simple-view .button-group,
         body.simple-view .buttons-row,
         body.simple-view .tags-row,
         body.simple-view .expanded-content,
-        body.simple-view .story-section,
+        body.simple-view .story-section {
+            display: none !important;
+        }
+
+        /* Cho phép hiển thị simple content trong simple view */
         body.simple-view .simple-detail-content,
         body.simple-view .simple-examples-content,
         body.simple-view .simple-story-content {
@@ -623,18 +634,31 @@
         /* Style cho nội dung trong simple view */
         body.simple-view .simple-detail-content .definition {
             display: block !important;
-            font-size: 16px !important;
+            font-size: 18px !important;
             margin-bottom: 8px;
             line-height: 1.6;
+            font-weight: 500;
         }
 
         body.simple-view .simple-detail-content .synonyms {
             display: block !important;
         }
 
+        body.simple-view .simple-detail-content .synonyms-label {
+            font-size: 11px !important;
+        }
+
+        body.simple-view .simple-detail-content .synonym-item {
+            font-size: 16px !important;
+        }
+
         body.simple-view .simple-detail-content .tags-row {
             display: flex !important;
             margin-bottom: 0;
+        }
+
+        body.simple-view .simple-detail-content .tag {
+            font-size: 12px !important;
         }
 
         body.simple-view .simple-examples-content .examples-section {
@@ -643,12 +667,14 @@
 
         body.simple-view .simple-examples-content .example {
             display: block !important;
-            font-size: 15px !important;
+            font-size: 16px !important;
             line-height: 1.6;
+            padding: 10px 12px !important;
         }
 
         body.simple-view .simple-examples-content .example-chinese {
-            font-size: 17px !important;
+            font-size: 19px !important;
+            font-weight: 600;
         }
 
         body.simple-view .simple-story-content .story-title,
@@ -721,10 +747,10 @@
             background: linear-gradient(135deg, #1e3a8a, #1e40af);
             color: white;
             border: none;
-            padding: 6px 12px;
+            padding: 4px 10px;
             border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
