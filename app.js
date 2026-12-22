@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const HRS=[8,9,10,14,15,16,18,19,20],TZ='Asia/Ho_Chi_Minh',C=window.CONFIG||{};
 const DEMO=!!window.DEMO,RESET=!!window.RESET;let changed=false,first=true;
 const link0=location.hash+location.search;
-let db,me=null,D={p:[],t:[],a:[],b:[],r:[],c:{lesson_minutes:60,cancel_hours:24}},busy=[],up=false,fp=/error_code=|error=/.test(link0),dead=fp,acct='',cfg={},setpw=RESET||/type=(invite|recovery)/.test(link0),wait=false;
+let db,me=null,D={p:[],t:[],a:[],b:[],r:[],c:{lesson_minutes:60,cancel_hours:24}},busy=[],up=false,fp=/error_code=|error=/.test(link0),dead=fp,acct='',healed=false,cfg={},setpw=RESET||/type=(invite|recovery)/.test(link0),wait=false;
 const U={lang:'vi',view:'home',t:'',d:1,f:'',q:'',dlg:null};try{U.lang=localStorage.getItem('lang')||'vi'}catch{}
 const L=(v,z)=>U.lang==='zh'?z:v;
 const vn=x=>new Date(+new Date(x)+7*36e5),plus=n=>vn(Date.now()+n*864e5),p2=n=>String(n).padStart(2,'0');
@@ -12,7 +12,7 @@ const N=()=>L(['CN','T2','T3','T4','T5','T6','T7'],['日','一','二','三','四
 const at=b=>+new Date(b.starts_at),end=b=>at(b)+D.c.lesson_minutes*6e4,hm=x=>{const d=vn(x);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())};
 const when=b=>{const d=vn(b.starts_at);return `${L('','周')}${N()[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}, ${hm(at(b))}-${hm(end(b))}`};
 const P=id=>D.p.find(x=>x.id===id)||{},T=id=>D.t.find(x=>x.id===id)||{},name=p=>p.full_name||L('Chưa có tên','未填写姓名')+(p.id?' · '+p.id.slice(0,8):'');
-const ERR={'different from the old':['Mật khẩu mới phải khác mật khẩu cũ.','新密码不能与旧密码相同。'],'security purposes':['Vừa gửi rồi. Chờ khoảng 1 phút rồi bấm lại.','刚刚已发送，请约一分钟后再试。'],'session missing':['Link đã hết hạn. Hãy lấy link mới.','链接已过期，请重新获取。'],'already registered':['Email này đã có tài khoản. Hãy đăng nhập.','该邮箱已注册，请直接登录。'],'not authorized':['Hệ thống chưa gửi được email xác nhận. Báo quản lý trung tâm.','系统暂时无法发送确认邮件，请联系管理员。'],'rate limit':['Hệ thống đang gửi quá nhiều email. Thử lại sau 1 giờ.','邮件发送过于频繁，请一小时后再试。'],'Email not confirmed':['Email chưa được xác nhận. Mở thư xác nhận rồi thử lại.','邮箱尚未确认，请先点击确认邮件。'],'not allowed for this instance':['Trung tâm chưa mở tự đăng ký.','机构尚未开放注册。'],'Password should':['Mật khẩu quá ngắn hoặc quá dễ đoán.','密码太短或过于简单。'],'Gio nay da co lich':['Giờ này vừa có người đặt. Hãy chọn giờ khác.','该时间已被预约，请选择其他时间。'],'Da het buoi':['Bạn đã hết buổi. Liên hệ quản lý để cộng thêm.','课时已用完，请联系管理员。'],'Gio nay da qua':['Giờ này đã qua.','该时间已过。'],'Giao vien khong mo gio nay':['Giáo viên không mở giờ này.','老师未开放该时间。'],'Khong the huy buoi nay':['Buổi này không hủy được nữa.','该课程已无法取消。'],'Khong co quyen':['Bạn không có quyền làm việc này.','您没有权限。'],'Khong the diem danh buoi nay':['Chưa điểm danh được buổi này.','暂时无法为该课程考勤。'],'Invalid login credentials':['Sai email hoặc mật khẩu.','邮箱或密码错误。'],'Failed to fetch':['Không kết nối được. Kiểm tra mạng và Project URL.','无法连接，请检查网络和 Project URL。']};
+const ERR={'Could not find the function':['Supabase thiếu phần cập nhật. Chạy file cap-nhat.sql rồi thử lại.','Supabase 缺少更新，请运行 cap-nhat.sql 后重试。'],'different from the old':['Mật khẩu mới phải khác mật khẩu cũ.','新密码不能与旧密码相同。'],'security purposes':['Vừa gửi rồi. Chờ khoảng 1 phút rồi bấm lại.','刚刚已发送，请约一分钟后再试。'],'session missing':['Link đã hết hạn. Hãy lấy link mới.','链接已过期，请重新获取。'],'already registered':['Email này đã có tài khoản. Hãy đăng nhập.','该邮箱已注册，请直接登录。'],'not authorized':['Hệ thống chưa gửi được email xác nhận. Báo quản lý trung tâm.','系统暂时无法发送确认邮件，请联系管理员。'],'rate limit':['Hệ thống đang gửi quá nhiều email. Thử lại sau 1 giờ.','邮件发送过于频繁，请一小时后再试。'],'Email not confirmed':['Email chưa được xác nhận. Mở thư xác nhận rồi thử lại.','邮箱尚未确认，请先点击确认邮件。'],'not allowed for this instance':['Trung tâm chưa mở tự đăng ký.','机构尚未开放注册。'],'Password should':['Mật khẩu quá ngắn hoặc quá dễ đoán.','密码太短或过于简单。'],'Gio nay da co lich':['Giờ này vừa có người đặt. Hãy chọn giờ khác.','该时间已被预约，请选择其他时间。'],'Da het buoi':['Bạn đã hết buổi. Liên hệ quản lý để cộng thêm.','课时已用完，请联系管理员。'],'Gio nay da qua':['Giờ này đã qua.','该时间已过。'],'Giao vien khong mo gio nay':['Giáo viên không mở giờ này.','老师未开放该时间。'],'Khong the huy buoi nay':['Buổi này không hủy được nữa.','该课程已无法取消。'],'Khong co quyen':['Bạn không có quyền làm việc này.','您没有权限。'],'Khong the diem danh buoi nay':['Chưa điểm danh được buổi này.','暂时无法为该课程考勤。'],'Invalid login credentials':['Sai email hoặc mật khẩu.','邮箱或密码错误。'],'Failed to fetch':['Không kết nối được. Kiểm tra mạng và Project URL.','无法连接，请检查网络和 Project URL。']};
 const bad=e=>{const m=e?.message||String(e),k=Object.keys(ERR).find(k=>m.includes(k));return k?L(...ERR[k]):/schema cache|does not exist/.test(m)?L('Kho data chưa có bảng. Hãy chạy file SQL trước. ','数据库尚未建表，请先运行 SQL 文件。')+m:/credits_check/.test(m)?L('Số buổi không thể âm.','课时不能为负数。'):m};
 const say=m=>{$('msg').textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',5000)};
 const ok=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
@@ -24,7 +24,7 @@ async function load(){
   const s=(await db.auth.getSession()).data.session;acct=s?.user?.email||'';first=false;if(RESET){me=null;return}if(!s){me=null;return}
   const [p,t,a,b,r,c]=await Promise.all([ok(db.from('profiles').select('*').order('created_at',{ascending:false})),ok(db.from('teachers').select('*').order('display_name')),ok(db.from('availability').select('*')),
     ok(db.from('bookings').select('*').gte('starts_at',new Date(Date.now()-90*864e5).toISOString()).order('starts_at')),ok(db.from('rooms').select('*')),ok(db.from('settings').select('*').single())]);
-  D={p,t,a,b,r,c};me=P(s.user.id);if(!me.id)throw Error(L('Tài khoản này chưa có hồ sơ. Tài khoản phải được tạo sau khi chạy file SQL.','该账号没有资料，请在运行 SQL 后再创建账号。'));
+  D={p,t,a,b,r,c};me=P(s.user.id);if(!me.id&&!healed){healed=true;try{await ok(db.rpc('ensure_me'))}catch{throw Error(L('Tài khoản này chưa có hồ sơ. Chạy file cap-nhat.sql trong Supabase rồi đăng nhập lại.','该账号没有资料，请在 Supabase 运行 cap-nhat.sql 后重新登录。'))}return load()}if(!me.id)throw Error(L('Tài khoản này chưa có hồ sơ. Tài khoản phải được tạo sau khi chạy file SQL.','该账号没有资料，请在运行 SQL 后再创建账号。'));
   if(!T(U.t).active)U.t=(t.find(x=>x.active)||{}).id||'';if(me.role==='student')await getBusy()}
 const tile=c=>`<svg viewBox="0 0 100 100"><path d="M2 2h96v96H2z"/><path d="M2 50h96M50 2v96"/><text x="50" y="78">${esc(c)}</text></svg>`;
 const tz=(s,n=4)=>`<span class="tz" aria-hidden="true">${[...s].slice(0,n).map(tile).join('')}</span>`;
@@ -79,7 +79,7 @@ function student(){
   const none7=!D.a.some(a=>a.teacher_id===U.t);
   return `<section><h2>${L('Chọn giáo viên','选择老师')}</h2><div class="ts">${ts.map(t=>`<button class="p" data-a="t" data-id="${t.id}" aria-pressed="${t.id===U.t}">${av(t.display_name)}<span>${esc(t.display_name)}<span class="m">${esc(t.bio)}</span></span></button>`).join('')}</div></section>
 ${none7?`<section>${nil('时间',L('Giáo viên này chưa mở giờ dạy','该老师尚未开放时间'),L('Hãy chọn giáo viên khác, hoặc nhắn quản lý mở giờ.','请选择其他老师，或联系管理员开放时间。'))}</section>`:`<section><h2>${L('Chọn ngày và giờ','选择日期和时间')}</h2>${me.credits<1?`<p class="warn">${L('Bạn còn 0 buổi nên chưa đặt được. Nhắn quản lý cộng buổi cho bạn.','您的课时为 0，暂时无法预约，请联系管理员充值。')}</p>`:''}<div class="days">${[0,1,2,3,4,5,6].map(i=>{const x=plus(i),n=slots(i).filter(s=>s.free).length;return `<button data-a="d" data-id="${i}" aria-pressed="${i===U.d}" aria-label="${N()[x.getUTCDay()]} ${x.getUTCDate()}, ${n} ${L('giờ trống','个空闲时间')}"><small>${N()[x.getUTCDay()]}</small>${x.getUTCDate()}<i style="--n:${n*9}%"></i></button>`}).join('')}</div>
-<p class="m">${L('Vạch đỏ càng dài, ngày đó càng nhiều giờ trống.','红线越长，空闲时间越多。')}</p>
+<p class="m">${L('Vạch màu càng dài, ngày đó càng nhiều giờ trống.','彩线越长，空闲时间越多。')}</p>
 ${[[0,12,'Sáng','上午'],[12,18,'Chiều','下午'],[18,24,'Tối','晚上']].map(([a,z,x,y])=>{const g=sl.filter(s=>s.h>=a&&s.h<z);return g.length?`<div class="part"><b>${L(x,y)}</b><div class="sl">${g.map(s=>`<button data-a="slot" data-id="${s.h}"${s.free?'':' disabled'}>${p2(s.h)}:00</button>`).join('')}</div></div>`:''}).join('')||none(L('Giáo viên không mở giờ nào trong ngày này. Hãy chọn ngày khác.','当天没有开放时间，请选择其他日期。'))}
 <p class="m">${L(`Còn ${me.credits} buổi. Mỗi buổi ${D.c.lesson_minutes} phút. Hủy trước ${D.c.cancel_hours} giờ để được hoàn buổi.`,`剩余 ${me.credits} 课时。每节课 ${D.c.lesson_minutes} 分钟。提前 ${D.c.cancel_hours} 小时取消可退课时。`)}</p></section>`}`}
 function teacher(){
@@ -99,6 +99,18 @@ function admin(){
 <section><h2>${L('Giáo viên','老师')} (${D.t.length})</h2>${D.t.map(t=>`<div class="row">${av(t.display_name)}<div><h3>${esc(t.display_name)}</h3><p class="m">${esc(t.bio)}</p></div>${btn('active',t.id,t.active?L('Tạm ẩn','隐藏'):L('Hiện lại','显示'))}</div>`).join('')||none(L('Chưa có. Bấm Sửa ở một người rồi chọn chuyển thành giáo viên.','暂无。点击某人的“编辑”，再设为老师。'))}</section></div>`}
   if(v==='all')return `<section><label>${L('Lọc theo giáo viên','按老师筛选')}${sel('f',[['',L('Tất cả','全部')],...D.t.map(t=>[t.id,t.display_name])],U.f)}</label>${list([...todo,...up].filter(f),'m',L('Không có lịch nào.','暂无预约。'))}</section>`;
   return `<div class="two"><label>${L('Thời lượng mỗi buổi','每节课时长')}${sel('lesson_minutes',[30,45,60].map(n=>[n,n+L(' phút',' 分钟')]),D.c.lesson_minutes)}</label><label>${L('Được hoàn buổi nếu hủy trước','提前多久取消可退课时')}${sel('cancel_hours',[2,6,12,24,48].map(n=>[n,n+L(' giờ',' 小时')]),D.c.cancel_hours)}</label></div>`}
+const UI0={theme:'auto',color:'lam',glass:'tat',size:'vua',fx:'bat'};let UI={...UI0};
+try{const o=JSON.parse(localStorage.getItem('giao-dien'))||{};for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k]}catch{}
+function paint(){const r=document.documentElement,d=r.dataset;for(const k of ['color','glass','size','fx'])d[k]=UI[k];if(UI.theme!=='auto')d.theme=UI.theme;else if(!DEMO)delete d.theme}
+paint();
+function setBox(d){
+  const o=(k,t,a)=>`<div class="opt"><b>${t}</b><div class="chips">${a.map(([v,n,c])=>`<button type="button" data-a="ui" data-id="${k}:${v}" aria-pressed="${UI[k]===v}">${c?`<i style="--c:${c}"></i>`:''}${n}</button>`).join('')}</div></div>`;
+  const tb2=(a,t)=>btn(a,'',t).replace('<button','<button type="button"'),on=[['bat',L('Bật','开')],['tat',L('Tắt','关')]];
+  return `<form id="df"><h2>${L('Cài đặt','设置')}</h2>${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id="x1" required maxlength="100" value="${esc(d.n??me.full_name)}"></label><button class="go">${L('Lưu tên','保存')}</button></div>${DEMO?'':`<p class="m">${esc(acct)}</p>`}<hr>`:''}
+${o('theme',L('Nền','外观'),[['auto',L('Theo máy','跟随系统')],['light',L('Sáng','浅色')],['dark',L('Tối','深色')]])}
+${o('color',L('Màu','主题色'),[['lam',L('Men lam','青花'),'#1b37a6'],['son',L('Đỏ son','朱红'),'#b3261e'],['ngoc',L('Ngọc','翡翠'),'#0b6b5c'],['tim',L('Tím','紫色'),'#5a2a9c']])}
+${o('glass',L('Kính lỏng (Liquid Glass)','液态玻璃'),on)}${o('size',L('Cỡ chữ','字号'),[['vua',L('Vừa','标准')],['lon',L('Lớn','大')]])}${o('fx',L('Hiệu ứng chuyển động','动画效果'),on)}
+<hr><div class="act">${me&&!DEMO?tb2('pass',L('Đổi mật khẩu','修改密码'))+tb2('out',L('Đăng xuất','退出')):''}${tb2('close',L('Đóng','关闭'))}</div></form>`}
 const tb=(a,t)=>btn(a,'',t).replace('<button','<button type="button"');
 const web=/^http/.test(location.protocol),root=new URL('./',location.href.split(/[?#]/)[0].replace(/doi-mat-khau(\/(index\.html)?|\.html)?$/,'')).href,back=()=>web?{redirectTo:root+'doi-mat-khau.html'}:{};
 function gate(){
@@ -115,13 +127,13 @@ function draw(){
   document.documentElement.lang=U.lang;$('brand').textContent=L('Đặt lịch học tiếng Trung','汉语线上约课');$('lang').textContent=L('中文','Tiếng Việt');
   const f=document.activeElement?.id,inn=me&&!setpw;
   $('nav').innerHTML=inn?NAV[me.role].map(([k,v,z])=>`<button data-a="view" data-id="${k}" aria-pressed="${view()[0]===k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${L(v,z)}</button>`).join(''):'';
-  $('tabs').innerHTML=inn&&!DEMO?btn('acc','',L('Tài khoản','账号')):'';
+  $('tabs').innerHTML=btn('acc','',L('Cài đặt','设置'));
   if(DEMO&&me){$('who').innerHTML=D.p.map(p=>`<option value="${p.id}"${p.id===me.id?' selected':''}>${esc(p.full_name)}${({student:L(' · Học viên',' · 学员'),teacher:L(' · Giáo viên',' · 老师')})[p.role]||''}</option>`).join('');$('demot').textContent=L('Bản xem thử, dữ liệu mẫu','演示版，示例数据')}
   if(inn)hero();else{$('hero').className='w';$('hero').innerHTML=`<h1>${L('Học tiếng Trung đúng giờ bạn chọn','选好时间，和老师一起学汉语')}</h1><div class="next">${tz("学汉语")}</div>`}
   $('app').innerHTML=inn?({student,teacher,admin})[me.role]():DEMO?'':gate();if(f&&$(f)){$(f).focus({preventScroll:true});if(f==='q')$(f).setSelectionRange(99,99)}}
 function glide(fn,dir=0){
   const r=document.documentElement;r.dataset.dir=dir>0?'f':dir<0?'b':'n';
-  if(!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
+  if(UI.fx==='tat'||!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
   const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.catch(()=>{})}
 function box(d){U.dlg=d;const el=$('dlg');if(!d){el.close();return}
   const b=D.b.find(x=>x.id===d.id),s=P(d.id);let h,body,y=L('Lưu','保存');
@@ -130,13 +142,13 @@ function box(d){U.dlg=d;const el=$('dlg');if(!d){el.close();return}
   if(d.k==='mark'){h=L('Điểm danh','考勤');body=`<label>${L('Kết quả','结果')}${sel('x1',[['done',L('Có mặt','出勤')],['absent',L('Vắng','缺课')]],b.status)}</label><label>${L('Nhận xét, học viên sẽ thấy','评语（学员可见）')}<textarea id="x2" rows="4" maxlength="1000">${esc(b.note)}</textarea></label>`}
   if(d.k==='credit'){h=esc(name(s));body=`<label>${L(`Đang có ${s.credits} buổi. Nhập 10 để cộng, -1 để trừ`,`现有 ${s.credits} 课时。输入 10 增加，-1 扣除`)}<input id="x1" type="number" step="1" min="-500" max="500" required></label><label>${L('Lý do','原因')}<input id="x2" required maxlength="100"></label>`}
   if(d.k==='edit'){h=L('Sửa thông tin','编辑资料');body=`<p class="m">${L('Mã tài khoản','账号编号')}: ${esc(s.id.slice(0,8))}</p><label>${L('Họ tên','姓名')}<input id="x1" required maxlength="100" value="${esc(s.full_name)}"></label><label>${L('Trình độ hoặc chuyên môn','水平或专长')}<input id="x2" maxlength="100" value="${esc(s.level)}"></label><label>${L('Vai trò','角色')}${sel('x3',[['student',L('Học viên','学员')],['teacher',L('Chuyển thành giáo viên','设为老师')]],'student')}</label>`}
-  if(d.k==='acc'){el.innerHTML=`<form id="no"><h2>${esc(name(me))}</h2><div class="act">${[['pass',L('Đổi mật khẩu','修改密码')],['out',L('Đăng xuất','退出')],['close',L('Đóng','关闭')]].map(([k,t])=>btn(k,'',t).replace('<button','<button type="button"')).join('')}</div></form>`;if(!el.open)el.showModal();return}
+  if(d.k==='set'){const y=el.scrollTop;el.innerHTML=setBox(d);if(!el.open)el.showModal();el.scrollTop=y;return}
   el.innerHTML=`<form id="df"><h2>${h}</h2>${body}<div class="act"><button class="go">${y}</button><button type="button" data-a="close">${L('Đóng','关闭')}</button></div></form>`;if(!el.open)el.showModal()}
 async function run(fn,done){if(wait)return;wait=true;const was=me?.id;document.body.style.cursor='progress';let e;try{await fn()}catch(x){e=x}
   try{await load()}catch(x){e=e||x}wait=false;document.body.style.cursor='';if(was!==me?.id)glide(()=>{draw();scrollTo(0,0)},1);else draw();say(e?bad(e):done||'')}
 const saved=()=>L('Đã lưu','已保存');
 const act={
-  lang(){U.lang=U.lang==='zh'?'vi':'zh';try{localStorage.setItem('lang',U.lang)}catch{}glide(draw)},view(id){const n=NAV[me.role].map(x=>x[0]),k=n.indexOf(id)-n.indexOf(view()[0]);glide(()=>{U.view=id;draw();scrollTo(0,0)},k)},acc(){box({k:'acc'})},t(id){U.t=id;run(()=>{})},d(i){const k=+i-U.d;glide(()=>{U.d=+i;draw()},k)},close(){box(null)},
+  lang(){U.lang=U.lang==='zh'?'vi':'zh';try{localStorage.setItem('lang',U.lang)}catch{}glide(draw)},view(id){const n=NAV[me.role].map(x=>x[0]),k=n.indexOf(id)-n.indexOf(view()[0]);glide(()=>{U.view=id;draw();scrollTo(0,0)},k)},acc(){box({k:'set'})},ui(x){const[k,v]=x.split(':');UI[k]=v;try{localStorage.setItem('giao-dien',JSON.stringify(UI))}catch{}paint();box({k:'set',n:$('x1')?.value})},t(id){U.t=id;run(()=>{})},d(i){const k=+i-U.d;glide(()=>{U.d=+i;draw()},k)},close(){box(null)},
   slot(h){box({k:'book',at:iso(plus(U.d),+h)})},cancel(id){box({k:'cancel',id})},mark(id){box({k:'mark',id})},credit(id){box({k:'credit',id})},edit(id){box({k:'edit',id})},
   open(k){const[dow,hour]=k.split('-').map(Number),r={teacher_id:tid(),dow,hour},on=D.a.some(a=>a.teacher_id===tid()&&a.dow===dow&&a.hour===hour);run(()=>ok(on?db.from('availability').delete().match(r):db.from('availability').insert(r)))},
   link(){const v=$('link').value.trim();if(v&&!/^https:\/\/\S+\.\S+/.test(v))return say(L('Link cần bắt đầu bằng https://','链接需以 https:// 开头'));run(()=>ok(v?db.from('rooms').upsert({teacher_id:tid(),link:v}):db.from('rooms').delete().eq('teacher_id',tid())),saved())},
@@ -147,6 +159,7 @@ const act={
   swap(){glide(()=>{up=!up;draw()})},google(){run(()=>ok(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})))},
   forgot(){glide(()=>{fp=true;up=false;draw()},1)},login(){if(RESET)return location.assign(root);glide(()=>{fp=dead=setpw=false;draw()},-1)},nopass(){glide(()=>{setpw=false;draw()},-1)}};
 const go={
+  set:d=>{const n=$('x1').value.trim();return[async()=>{if(!n)throw Error(L('Tên không được để trống.','名称不能为空。'));await ok(db.rpc('rename_me',{p_name:n}))},L('Đã đổi tên','名称已修改')]},
   book:d=>[()=>ok(db.rpc('book_lesson',{p_teacher:U.t,p_start:d.at})),L('Đã đặt lịch','预约成功')],
   cancel:d=>[()=>ok(db.rpc('cancel_lesson',{p_booking:d.id})),L('Đã hủy','已取消')],
   mark:d=>{const a=$('x1').value,n=$('x2').value.trim();return[()=>ok(db.rpc('mark_lesson',{p_booking:d.id,p_status:a,p_note:n})),saved()]},
