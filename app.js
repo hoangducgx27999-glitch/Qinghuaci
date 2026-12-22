@@ -100,7 +100,7 @@ function admin(){
   if(v==='all')return `<section><label>${L('Lọc theo giáo viên','按老师筛选')}${sel('f',[['',L('Tất cả','全部')],...D.t.map(t=>[t.id,t.display_name])],U.f)}</label>${list([...todo,...up].filter(f),'m',L('Không có lịch nào.','暂无预约。'))}</section>`;
   return `<div class="two"><label>${L('Thời lượng mỗi buổi','每节课时长')}${sel('lesson_minutes',[30,45,60].map(n=>[n,n+L(' phút',' 分钟')]),D.c.lesson_minutes)}</label><label>${L('Được hoàn buổi nếu hủy trước','提前多久取消可退课时')}${sel('cancel_hours',[2,6,12,24,48].map(n=>[n,n+L(' giờ',' 小时')]),D.c.cancel_hours)}</label></div>`}
 const tb=(a,t)=>btn(a,'',t).replace('<button','<button type="button"');
-const web=/^http/.test(location.protocol),root=new URL(RESET?'../':'./',location.href.split(/[?#]/)[0]).href,back=()=>web?{redirectTo:root+'doi-mat-khau/'}:{};
+const web=/^http/.test(location.protocol),root=new URL('./',location.href.split(/[?#]/)[0].replace(/doi-mat-khau(\/(index\.html)?|\.html)?$/,'')).href,back=()=>web?{redirectTo:root+'doi-mat-khau.html'}:{};
 function gate(){
   const see=`<label class="see"><input id="see" type="checkbox">${L('Hiện mật khẩu','显示密码')}</label>`;
   if(RESET&&changed)return `<section class="gate">${nil('成功',L('Đã đổi mật khẩu','密码已修改'),L('Lần sau hãy đăng nhập bằng mật khẩu mới.','下次请使用新密码登录。'),tb('login',L('Vào trang chính','进入首页')).replace('class=""','class="go"'))}</section>`;
