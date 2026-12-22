@@ -1,9 +1,9 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const HRS=[8,9,10,14,15,16,18,19,20],TZ='Asia/Ho_Chi_Minh',C=window.CONFIG||{};
-const DEMO=!!window.DEMO;
+const DEMO=!!window.DEMO,RESET=!!window.RESET;let changed=false,first=true;
 const link0=location.hash+location.search;
-let db,me=null,D={p:[],t:[],a:[],b:[],r:[],c:{lesson_minutes:60,cancel_hours:24}},busy=[],up=false,fp=/error_code=|error=/.test(link0),dead=fp,acct='',cfg={},setpw=/type=(invite|recovery)/.test(link0),wait=false;
+let db,me=null,D={p:[],t:[],a:[],b:[],r:[],c:{lesson_minutes:60,cancel_hours:24}},busy=[],up=false,fp=/error_code=|error=/.test(link0),dead=fp,acct='',cfg={},setpw=RESET||/type=(invite|recovery)/.test(link0),wait=false;
 const U={lang:'vi',view:'home',t:'',d:1,f:'',q:'',dlg:null};try{U.lang=localStorage.getItem('lang')||'vi'}catch{}
 const L=(v,z)=>U.lang==='zh'?z:v;
 const vn=x=>new Date(+new Date(x)+7*36e5),plus=n=>vn(Date.now()+n*864e5),p2=n=>String(n).padStart(2,'0');
@@ -21,7 +21,7 @@ const sel=(id,arr,v)=>`<select id="${id}">${arr.map(([k,n])=>`<option value="${e
 const none=x=>`<p class="m">${x}</p>`;
 async function getBusy(){if(!U.t)return busy=[];const r=await ok(db.rpc('busy_slots',{p_teacher:U.t,p_from:iso(plus(0),0),p_to:iso(plus(7),0)}));busy=r.map(x=>+new Date(typeof x==='string'?x:Object.values(x)[0]))}
 async function load(){
-  const s=(await db.auth.getSession()).data.session;acct=s?.user?.email||'';if(!s){me=null;return}
+  const s=(await db.auth.getSession()).data.session;acct=s?.user?.email||'';first=false;if(RESET){me=null;return}if(!s){me=null;return}
   const [p,t,a,b,r,c]=await Promise.all([ok(db.from('profiles').select('*').order('created_at',{ascending:false})),ok(db.from('teachers').select('*').order('display_name')),ok(db.from('availability').select('*')),
     ok(db.from('bookings').select('*').gte('starts_at',new Date(Date.now()-90*864e5).toISOString()).order('starts_at')),ok(db.from('rooms').select('*')),ok(db.from('settings').select('*').single())]);
   D={p,t,a,b,r,c};me=P(s.user.id);if(!me.id)throw Error(L('Tài khoản này chưa có hồ sơ. Tài khoản phải được tạo sau khi chạy file SQL.','该账号没有资料，请在运行 SQL 后再创建账号。'));
@@ -100,11 +100,13 @@ function admin(){
   if(v==='all')return `<section><label>${L('Lọc theo giáo viên','按老师筛选')}${sel('f',[['',L('Tất cả','全部')],...D.t.map(t=>[t.id,t.display_name])],U.f)}</label>${list([...todo,...up].filter(f),'m',L('Không có lịch nào.','暂无预约。'))}</section>`;
   return `<div class="two"><label>${L('Thời lượng mỗi buổi','每节课时长')}${sel('lesson_minutes',[30,45,60].map(n=>[n,n+L(' phút',' 分钟')]),D.c.lesson_minutes)}</label><label>${L('Được hoàn buổi nếu hủy trước','提前多久取消可退课时')}${sel('cancel_hours',[2,6,12,24,48].map(n=>[n,n+L(' giờ',' 小时')]),D.c.cancel_hours)}</label></div>`}
 const tb=(a,t)=>btn(a,'',t).replace('<button','<button type="button"');
-const web=/^http/.test(location.protocol),back=()=>web?{redirectTo:location.origin+location.pathname}:{};
+const web=/^http/.test(location.protocol),root=new URL(RESET?'../':'./',location.href.split(/[?#]/)[0]).href,back=()=>web?{redirectTo:root+'doi-mat-khau/'}:{};
 function gate(){
   const see=`<label class="see"><input id="see" type="checkbox">${L('Hiện mật khẩu','显示密码')}</label>`;
+  if(RESET&&changed)return `<section class="gate">${nil('成功',L('Đã đổi mật khẩu','密码已修改'),L('Lần sau hãy đăng nhập bằng mật khẩu mới.','下次请使用新密码登录。'),tb('login',L('Vào trang chính','进入首页')).replace('class=""','class="go"'))}</section>`;
+  if(RESET&&first)return `<section class="gate"><p>${L('Đang kiểm tra link...','正在验证链接……')}</p></section>`;
   if(setpw&&acct)return `<form id="pw" class="gate"><h2>${L('Đặt mật khẩu mới','设置新密码')}</h2><label>${L('Tài khoản','账号')}<input id="ac" type="email" value="${esc(acct)}" readonly autocomplete="username"></label><label>${L('Mật khẩu mới, ít nhất 8 ký tự','新密码（至少 8 位）')}<input id="np" type="password" minlength="8" required autocomplete="new-password"></label><label>${L('Nhập lại mật khẩu mới','再次输入新密码')}<input id="np2" type="password" minlength="8" required autocomplete="new-password"></label>${see}<button class="go">${L('Đổi mật khẩu','修改密码')}</button>${me?tb('nopass',L('Để sau','稍后再改')):''}</form>`;
-  if(setpw||fp)return `<form id="fg" class="gate"><h2>${L('Quên mật khẩu','忘记密码')}</h2>${setpw||dead?`<p class="warn">${L('Link đã hết hạn hoặc đã dùng rồi. Nhập email để nhận link mới.','链接已过期或已使用，请输入邮箱重新获取。')}</p>`:`<p class="m">${L('Nhập email tài khoản. Bấm link trong thư để mở trang đặt mật khẩu mới.','请输入账号邮箱，点击邮件中的链接即可设置新密码。')}</p>`}<label>Email<input id="em" type="email" required autocomplete="username"></label><button class="go">${L('Gửi link đổi mật khẩu','发送重置链接')}</button>${tb('login',L('Quay lại đăng nhập','返回登录'))}</form>`;
+  if(setpw||fp)return `<form id="fg" class="gate"><h2>${L('Quên mật khẩu','忘记密码')}</h2>${(setpw&&!RESET)||dead||(RESET&&/access_token|code=/.test(link0))?`<p class="warn">${L('Link đã hết hạn hoặc đã dùng rồi. Nhập email để nhận link mới.','链接已过期或已使用，请输入邮箱重新获取。')}</p>`:`<p class="m">${L('Nhập email tài khoản. Bấm link trong thư để mở trang đặt mật khẩu mới.','请输入账号邮箱，点击邮件中的链接即可设置新密码。')}</p>`}<label>Email<input id="em" type="email" required autocomplete="username"></label><button class="go">${L('Gửi link đổi mật khẩu','发送重置链接')}</button>${tb('login',L('Quay lại đăng nhập','返回登录'))}</form>`;
   const su=up&&!cfg.off;
   return `<form id="${su?'su':'in'}" class="gate"><h2>${su?L('Đăng ký học viên','学员注册'):L('Đăng nhập','登录')}</h2>${cfg.google?web?tb('google',L('Tiếp tục với Google','使用 Google 账号继续')):none(L('Đăng nhập Google chỉ dùng được khi web đã đưa lên mạng.','Google 登录仅在网站上线后可用。')):''}
 ${su?`<label>${L('Họ tên','姓名')}<input id="fn" required maxlength="100" autocomplete="name"></label>`:''}<label>Email<input id="em" type="email" required autocomplete="username"></label><label>${su?L('Mật khẩu, ít nhất 8 ký tự','密码（至少 8 位）'):L('Mật khẩu','密码')}<input id="pwd" type="password" required${su?' minlength="8"':''} autocomplete="${su?'new':'current'}-password"></label>${see}
@@ -143,7 +145,7 @@ const act={
   active(id){run(()=>ok(db.from('teachers').update({active:!T(id).active}).eq('id',id)),saved())},
   out(){box(null);U.view='home';run(()=>db.auth.signOut())},pass(){box(null);setpw=true;draw()},
   swap(){glide(()=>{up=!up;draw()})},google(){run(()=>ok(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})))},
-  forgot(){glide(()=>{fp=true;up=false;draw()},1)},login(){glide(()=>{fp=dead=setpw=false;draw()},-1)},nopass(){glide(()=>{setpw=false;draw()},-1)}};
+  forgot(){glide(()=>{fp=true;up=false;draw()},1)},login(){if(RESET)return location.assign(root);glide(()=>{fp=dead=setpw=false;draw()},-1)},nopass(){glide(()=>{setpw=false;draw()},-1)}};
 const go={
   book:d=>[()=>ok(db.rpc('book_lesson',{p_teacher:U.t,p_start:d.at})),L('Đã đặt lịch','预约成功')],
   cancel:d=>[()=>ok(db.rpc('cancel_lesson',{p_booking:d.id})),L('Đã hủy','已取消')],
@@ -157,7 +159,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
   if(f==='in'){const c={email:$('em').value.trim(),password:$('pwd').value};run(()=>ok(db.auth.signInWithPassword(c)))}
   if(f==='su'){const c={email:$('em').value.trim(),password:$('pwd').value,options:{data:{full_name:$('fn').value.trim()}}};if(/^http/.test(location.protocol))c.options.emailRedirectTo=location.origin+location.pathname;let m='';run(async()=>{const r=await ok(db.auth.signUp(c));up=false;$('msg').dataset.m=r.session?'':'1'}).then(()=>{if($('msg').dataset.m==='1'){$('msg').dataset.m='';say(L('Mở email và bấm link xác nhận để hoàn tất đăng ký.','请打开邮箱，点击确认链接完成注册。'))}})}
   if(f==='fg'){const m=$('em').value.trim();run(()=>ok(db.auth.resetPasswordForEmail(m,back())),L('Nếu email có tài khoản, thư đổi mật khẩu sẽ tới trong vài phút. Kiểm tra cả mục Spam.','如果该邮箱已有账号，几分钟内会收到邮件，请同时检查垃圾邮件。'))}
-  if(f==='pw'){const password=$('np').value;if(password!==$('np2').value)return say(L('Hai mật khẩu chưa giống nhau.','两次输入的密码不一致。'));run(async()=>{await ok(db.auth.updateUser({password}));setpw=fp=dead=false;if(web)history.replaceState(null,'',location.pathname)},L('Đã đổi mật khẩu','密码已修改'))}
+  if(f==='pw'){const password=$('np').value;if(password!==$('np2').value)return say(L('Hai mật khẩu chưa giống nhau.','两次输入的密码不一致。'));run(async()=>{await ok(db.auth.updateUser({password}));if(RESET)changed=true;else setpw=fp=dead=false;if(web)history.replaceState(null,'',location.pathname)},L('Đã đổi mật khẩu','密码已修改'))}
   if(f==='df'){const[fn,m]=go[U.dlg.k](U.dlg);box(null);run(fn,m)}});
 const danger=k=>{if(/^sb_secret_/.test(k))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{return false}};
 const stop=(h,p)=>{$('app').innerHTML=`<section><h2>${h}</h2><p>${p}</p></section>`};
