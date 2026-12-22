@@ -89,3 +89,6 @@ dialog{transition:opacity .25s,transform .3s cubic-bezier(.22,.8,.24,1)}dialog::
 .roi{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}.roi i{position:absolute;top:90px;right:var(--r);width:11px;height:9px;border-radius:80% 10% 70% 30%;background:#ff9c8a;opacity:0;animation:roi var(--t) var(--w) linear infinite}
 @keyframes roi{0%{opacity:0;transform:none}12%{opacity:.9}85%{opacity:.7}100%{opacity:0;transform:translate(-190px,300px) rotate(420deg)}}
 @media(prefers-reduced-motion:reduce){.roi{display:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+#room{position:fixed;inset:0;z-index:20;background:#0d1c63;color:#fff;display:flex;flex-direction:column;animation:len .35s cubic-bezier(.22,.8,.24,1)}#room[hidden]{display:none}
+#room>div{display:flex;justify-content:space-between;align-items:center;padding:8px 16px}#room button{background:#cf3521;border-color:#cf3521;color:#fff}#room iframe{flex:1;width:100%;border:0;background:#0a0f2e}
+.see{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;cursor:pointer}.see input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--blue)}input[readonly]{background:var(--soft)!important;font-weight:600}
