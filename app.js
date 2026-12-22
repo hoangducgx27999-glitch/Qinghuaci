@@ -1,10 +1,10 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const HRS=[8,9,10,14,15,16,18,19,20],TZ='Asia/Ho_Chi_Minh',C=window.CONFIG||{};
-const DEMO=!!window.DEMO,RESET=!!window.RESET;let changed=false,first=true;
+const DEMO=!!window.DEMO,RESET=!!window.RESET;let changed=false,first=true,boot=true,drawn=0,sig='',ops=0,line=Promise.resolve();
 const link0=location.hash+location.search;
 let db,me=null,D={p:[],t:[],a:[],b:[],r:[],c:{lesson_minutes:60,cancel_hours:24}},busy=[],up=false,fp=/error_code=|error=/.test(link0),dead=fp,acct='',healed=false,cfg={},setpw=RESET||/type=(invite|recovery)/.test(link0),wait=false;
-const U={lang:'vi',view:'home',t:'',d:1,f:'',q:'',dlg:null};try{U.lang=localStorage.getItem('lang')||'vi'}catch{}
+const U={lang:'vi',view:'home',max:20,t:'',d:1,f:'',q:'',dlg:null};try{U.lang=localStorage.getItem('lang')||'vi'}catch{}
 const L=(v,z)=>U.lang==='zh'?z:v;
 const vn=x=>new Date(+new Date(x)+7*36e5),plus=n=>vn(Date.now()+n*864e5),p2=n=>String(n).padStart(2,'0');
 const iso=(d,h)=>`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}T${p2(h)}:00:00+07:00`;
@@ -22,10 +22,11 @@ const none=x=>`<p class="m">${x}</p>`;
 async function getBusy(){if(!U.t)return busy=[];const r=await ok(db.rpc('busy_slots',{p_teacher:U.t,p_from:iso(plus(0),0),p_to:iso(plus(7),0)}));busy=r.map(x=>+new Date(typeof x==='string'?x:Object.values(x)[0]))}
 async function load(){
   const s=(await db.auth.getSession()).data.session;acct=s?.user?.email||'';first=false;if(RESET){me=null;return}if(!s){me=null;return}
+  const ut=U.t,bz=ut&&me?.role==='student'?getBusy():null;bz?.catch(()=>{});
   const [p,t,a,b,r,c]=await Promise.all([ok(db.from('profiles').select('*').order('created_at',{ascending:false})),ok(db.from('teachers').select('*').order('display_name')),ok(db.from('availability').select('*')),
     ok(db.from('bookings').select('*').gte('starts_at',new Date(Date.now()-90*864e5).toISOString()).order('starts_at')),ok(db.from('rooms').select('*')),ok(db.from('settings').select('*').single())]);
   D={p,t,a,b,r,c};me=P(s.user.id);if(!me.id&&!healed){healed=true;try{await ok(db.rpc('ensure_me'))}catch{throw Error(L('Tài khoản này chưa có hồ sơ. Chạy file cap-nhat.sql trong Supabase rồi đăng nhập lại.','该账号没有资料，请在 Supabase 运行 cap-nhat.sql 后重新登录。'))}return load()}if(!me.id)throw Error(L('Tài khoản này chưa có hồ sơ. Tài khoản phải được tạo sau khi chạy file SQL.','该账号没有资料，请在运行 SQL 后再创建账号。'));
-  if(!T(U.t).active)U.t=(t.find(x=>x.active)||{}).id||'';if(me.role==='student')await getBusy()}
+  if(!T(U.t).active)U.t=(t.find(x=>x.active)||{}).id||'';if(me.role==='student')await(bz&&ut===U.t?bz:getBusy());sig=JSON.stringify([D,busy])}
 const tile=c=>`<svg viewBox="0 0 100 100"><path d="M2 2h96v96H2z"/><path d="M2 50h96M50 2v96"/><text x="50" y="78">${esc(c)}</text></svg>`;
 const tz=(s,n=4)=>`<span class="tz" aria-hidden="true">${[...s].slice(0,n).map(tile).join('')}</span>`;
 const han=s=>[...(s||'')].filter(c=>/\p{Script=Han}/u.test(c)).join('');
@@ -57,7 +58,7 @@ function item(b,role){
   if(role==='t'&&(b.status==='done'||b.status==='absent'))a+=btn('mark',b.id,L('Sửa nhận xét','修改评语'));
   const st={done:L('Đã học','已上课'),absent:L('Vắng','缺课'),cancelled:L('Đã hủy','已取消')}[b.status]||(up?L('Đã đặt','已预约'):L('Chờ điểm danh','待考勤'));
   return `<div class="li"><div class="dt">${L('','周')}${N()[d.getUTCDay()]}<b>${d.getUTCDate()}</b>${L('Th ','')}${d.getUTCMonth()+1}${L('','月')}</div><div><div class="hd"><div><h3>${hm(at(b))} - ${hm(end(b))}</h3><p>${esc(role==='s'?t.display_name:role==='t'?name(s)+(s.level?' · '+s.level:''):name(s)+' → '+t.display_name)}</p></div><span class="st${b.status==='absent'||(on&&!up)?' x':''}">${st}</span></div>${role==='s'&&up&&!roomOf(b)?none(L('Giáo viên chưa thêm link lớp','老师尚未添加课堂链接')):''}${b.note?`<p class="note">${esc(b.note)}</p>`:''}${a?`<div class="act">${a}</div>`:''}</div></div>`}
-const list=(a,r,empty)=>a.map(b=>item(b,r)).join('')||none(empty);
+const list=(a,r,empty)=>a.slice(0,U.max).map(b=>item(b,r)).join('')+(a.length>U.max?btn('more','',L(`Xem thêm ${a.length-U.max} buổi`,`再显示 ${a.length-U.max} 节`)):'')||none(empty);
 const mineB=()=>D.b.filter(b=>me.role==='student'?b.student_id===me.id:me.role==='teacher'?b.teacher_id===me.id:true);
 const nums=a=>`<div class="nums">${a.map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')}</div>`;
 const slots=i=>{const d=plus(i);return D.a.filter(a=>a.teacher_id===U.t&&a.dow===d.getUTCDay()).map(a=>a.hour).sort((x,y)=>x-y).map(h=>{const x=+new Date(iso(d,h));return{h,free:x>Date.now()&&!busy.includes(x)}})};
@@ -101,16 +102,26 @@ function admin(){
   return `<div class="two"><label>${L('Thời lượng mỗi buổi','每节课时长')}${sel('lesson_minutes',[30,45,60].map(n=>[n,n+L(' phút',' 分钟')]),D.c.lesson_minutes)}</label><label>${L('Được hoàn buổi nếu hủy trước','提前多久取消可退课时')}${sel('cancel_hours',[2,6,12,24,48].map(n=>[n,n+L(' giờ',' 小时')]),D.c.cancel_hours)}</label></div>`}
 const UI0={theme:'auto',color:'lam',glass:'tat',size:'vua',fx:'bat'};let UI={...UI0};
 try{const o=JSON.parse(localStorage.getItem('giao-dien'))||{};for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k]}catch{}
-function paint(){const r=document.documentElement,d=r.dataset;for(const k of ['color','glass','size','fx'])d[k]=UI[k];if(UI.theme!=='auto')d.theme=UI.theme;else if(!DEMO)delete d.theme}
+const mq=matchMedia('(prefers-color-scheme:dark)'),host=()=>DEMO&&document.documentElement.dataset.theme;
+function paint(){const d=document.documentElement.dataset;for(const k of ['color','glass','size','fx'])d[k]=UI[k];d.mode=UI.theme==='auto'?host()||(mq.matches?'dark':'light'):UI.theme;const t=document.querySelector('meta[name=theme-color]');if(t)t.content=getComputedStyle(document.documentElement).getPropertyValue('--h1').trim()}
+mq.addEventListener?.('change',paint);if(DEMO)new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2||navigator.connection?.saveData)document.documentElement.dataset.lite='';
 paint();
+const app=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true;
+const phone=()=>matchMedia('(pointer:coarse)').matches;
+function full(){if(DEMO||!phone()||(app()&&!document.fullscreenElement))return '';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),on=!!document.fullscreenElement;
+  return `<div class="st2">${document.fullscreenEnabled?`<div class="opt"><b>${L('Toàn màn hình','全屏')}</b><button type="button" class="sw" role="switch" data-a="fs" aria-checked="${on}" aria-label="${L('Toàn màn hình','全屏')}"><i></i></button></div>`:''}<p class="m">${ios?L('Toàn màn hình: mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.','全屏：用 Safari 打开，点“分享”，选择“添加到主屏幕”。'):L('Để luôn toàn màn hình: menu ⋮ của Chrome, chọn Thêm vào màn hình chính.','始终全屏：Chrome 菜单 ⋮，选择“添加到主屏幕”。')}</p></div>`}
 function setBox(d){
-  const o=(k,t,a)=>`<div class="opt"><b>${t}</b><div class="chips">${a.map(([v,n,c])=>`<button type="button" data-a="ui" data-id="${k}:${v}" aria-pressed="${UI[k]===v}">${c?`<i style="--c:${c}"></i>`:''}${n}</button>`).join('')}</div></div>`;
-  const tb2=(a,t)=>btn(a,'',t).replace('<button','<button type="button"'),on=[['bat',L('Bật','开')],['tat',L('Tắt','关')]];
-  return `<form id="df"><h2>${L('Cài đặt','设置')}</h2>${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id="x1" required maxlength="100" value="${esc(d.n??me.full_name)}"></label><button class="go">${L('Lưu tên','保存')}</button></div>${DEMO?'':`<p class="m">${esc(acct)}</p>`}<hr>`:''}
-${o('theme',L('Nền','外观'),[['auto',L('Theo máy','跟随系统')],['light',L('Sáng','浅色')],['dark',L('Tối','深色')]])}
-${o('color',L('Màu','主题色'),[['lam',L('Men lam','青花'),'#1b37a6'],['son',L('Đỏ son','朱红'),'#b3261e'],['ngoc',L('Ngọc','翡翠'),'#0b6b5c'],['tim',L('Tím','紫色'),'#5a2a9c']])}
-${o('glass',L('Kính lỏng (Liquid Glass)','液态玻璃'),on)}${o('size',L('Cỡ chữ','字号'),[['vua',L('Vừa','标准')],['lon',L('Lớn','大')]])}${o('fx',L('Hiệu ứng chuyển động','动画效果'),on)}
-<hr><div class="act">${me&&!DEMO?tb2('pass',L('Đổi mật khẩu','修改密码'))+tb2('out',L('Đăng xuất','退出')):''}${tb2('close',L('Đóng','关闭'))}</div></form>`}
+  const row=(t,x)=>`<div class="opt"><b>${t}</b>${x}</div>`,b=(k,x,n,l)=>`<button type="button" data-a="ui" data-id="${k}:${x}" aria-pressed="${UI[k]===x}"${l?` aria-label="${l}"`:''}>${n}</button>`;
+  const seg=(k,a)=>`<div class="seg">${a.map(([x,n])=>b(k,x,n)).join('')}</div>`,sw=(k,t)=>`<button type="button" class="sw" role="switch" data-a="ui" data-id="${k}:${UI[k]==='bat'?'tat':'bat'}" aria-checked="${UI[k]==='bat'}" aria-label="${t}"><i></i></button>`;
+  const tb2=(a,t)=>btn(a,'',t).replace('<button','<button type="button"'),g=L('Kính lỏng','液态玻璃'),m=L('Chuyển động','动画效果');
+  return `<form id="df" class="cd"><div class="hdr"><h2>${L('Cài đặt','设置')}</h2><button type="button" data-a="close" aria-label="${L('Đóng','关闭')}">×</button></div>
+${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id="x1" required maxlength="100" value="${esc(d.n??me.full_name)}"></label><button class="go">${L('Lưu','保存')}</button></div>`:''}
+<div>${row(L('Nền','外观'),seg('theme',[['auto',L('Tự động','自动')],['light',L('Sáng','浅色')],['dark',L('Tối','深色')]]))}
+${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','青花')],['son','#c22f24',L('Đỏ son','朱红')],['ngoc','#0f7d6b',L('Ngọc','翡翠')],['tim','#7a42c2',L('Tím','紫色')]].map(([x,c,n])=>b('color',x,`<i style="--c:${c}"></i>`,n)).join('')}</div>`)}
+${row(L('Cỡ chữ','字号'),seg('size',[['vua',L('Vừa','标准')],['lon',L('Lớn','大')]]))}${row(g,sw('glass',g))}${row(m,sw('fx',m))}${full()}</div>
+${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 const tb=(a,t)=>btn(a,'',t).replace('<button','<button type="button"');
 const web=/^http/.test(location.protocol),root=new URL('./',location.href.split(/[?#]/)[0].replace(/doi-mat-khau(\/(index\.html)?|\.html)?$/,'')).href,back=()=>web?{redirectTo:root+'doi-mat-khau.html'}:{};
 function gate(){
@@ -125,12 +136,12 @@ ${su?`<label>${L('Họ tên','姓名')}<input id="fn" required maxlength="100" a
 <button class="go">${su?L('Tạo tài khoản','创建账号'):L('Đăng nhập','登录')}</button>${su?tb('swap',L('Đã có tài khoản? Đăng nhập','已有账号？登录')):(cfg.off?'':tb('swap',L('Chưa có tài khoản? Đăng ký','没有账号？注册')))+tb('forgot',L('Quên mật khẩu','忘记密码'))}</form>`}
 function draw(){
   document.documentElement.lang=U.lang;$('brand').textContent=L('Đặt lịch học tiếng Trung','汉语线上约课');$('lang').textContent=L('中文','Tiếng Việt');
-  const f=document.activeElement?.id,inn=me&&!setpw;
+  drawn=Date.now();const f=document.activeElement?.id,inn=me&&!setpw;
   $('nav').innerHTML=inn?NAV[me.role].map(([k,v,z])=>`<button data-a="view" data-id="${k}" aria-pressed="${view()[0]===k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${L(v,z)}</button>`).join(''):'';
   $('tabs').innerHTML=btn('acc','',L('Cài đặt','设置'));
   if(DEMO&&me){$('who').innerHTML=D.p.map(p=>`<option value="${p.id}"${p.id===me.id?' selected':''}>${esc(p.full_name)}${({student:L(' · Học viên',' · 学员'),teacher:L(' · Giáo viên',' · 老师')})[p.role]||''}</option>`).join('');$('demot').textContent=L('Bản xem thử, dữ liệu mẫu','演示版，示例数据')}
   if(inn)hero();else{$('hero').className='w';$('hero').innerHTML=`<h1>${L('Học tiếng Trung đúng giờ bạn chọn','选好时间，和老师一起学汉语')}</h1><div class="next">${tz("学汉语")}</div>`}
-  $('app').innerHTML=inn?({student,teacher,admin})[me.role]():DEMO?'':gate();if(f&&$(f)){$(f).focus({preventScroll:true});if(f==='q')$(f).setSelectionRange(99,99)}}
+  $('app').innerHTML=inn?({student,teacher,admin})[me.role]():DEMO?'':boot&&!RESET?'<div class="sk"></div><div class="sk"></div>':gate();document.documentElement.toggleAttribute('data-out',!inn&&!DEMO);if(f&&$(f)){$(f).focus({preventScroll:true});if(f==='q')$(f).setSelectionRange(99,99)}}
 function glide(fn,dir=0){
   const r=document.documentElement;r.dataset.dir=dir>0?'f':dir<0?'b':'n';
   if(UI.fx==='tat'||!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
@@ -144,13 +155,14 @@ function box(d){U.dlg=d;const el=$('dlg');if(!d){el.close();return}
   if(d.k==='edit'){h=L('Sửa thông tin','编辑资料');body=`<p class="m">${L('Mã tài khoản','账号编号')}: ${esc(s.id.slice(0,8))}</p><label>${L('Họ tên','姓名')}<input id="x1" required maxlength="100" value="${esc(s.full_name)}"></label><label>${L('Trình độ hoặc chuyên môn','水平或专长')}<input id="x2" maxlength="100" value="${esc(s.level)}"></label><label>${L('Vai trò','角色')}${sel('x3',[['student',L('Học viên','学员')],['teacher',L('Chuyển thành giáo viên','设为老师')]],'student')}</label>`}
   if(d.k==='set'){const y=el.scrollTop;el.innerHTML=setBox(d);if(!el.open)el.showModal();el.scrollTop=y;return}
   el.innerHTML=`<form id="df"><h2>${h}</h2>${body}<div class="act"><button class="go">${y}</button><button type="button" data-a="close">${L('Đóng','关闭')}</button></div></form>`;if(!el.open)el.showModal()}
-async function run(fn,done){if(wait)return;wait=true;const was=me?.id;document.body.style.cursor='progress';let e;try{await fn()}catch(x){e=x}
-  try{await load()}catch(x){e=e||x}wait=false;document.body.style.cursor='';if(was!==me?.id)glide(()=>{draw();scrollTo(0,0)},1);else draw();say(e?bad(e):done||'')}
+async function run(fn,done){if(wait)return;wait=true;const was=me?.id;document.body.style.cursor='progress';let e;try{await line;await fn()}catch(x){e=x}
+  try{await load()}catch(x){e=e||x}wait=boot=false;document.body.style.cursor='';if(was!==me?.id)glide(()=>{draw();scrollTo(0,0)},1);else draw();say(e?bad(e):done||'')}
 const saved=()=>L('Đã lưu','已保存');
 const act={
-  lang(){U.lang=U.lang==='zh'?'vi':'zh';try{localStorage.setItem('lang',U.lang)}catch{}glide(draw)},view(id){const n=NAV[me.role].map(x=>x[0]),k=n.indexOf(id)-n.indexOf(view()[0]);glide(()=>{U.view=id;draw();scrollTo(0,0)},k)},acc(){box({k:'set'})},ui(x){const[k,v]=x.split(':');UI[k]=v;try{localStorage.setItem('giao-dien',JSON.stringify(UI))}catch{}paint();box({k:'set',n:$('x1')?.value})},t(id){U.t=id;run(()=>{})},d(i){const k=+i-U.d;glide(()=>{U.d=+i;draw()},k)},close(){box(null)},
+  lang(){U.lang=U.lang==='zh'?'vi':'zh';try{localStorage.setItem('lang',U.lang)}catch{}glide(draw)},view(id){const n=NAV[me.role].map(x=>x[0]),k=n.indexOf(id)-n.indexOf(view()[0]);glide(()=>{U.view=id;U.max=20;draw();scrollTo(0,0)},k)},acc(){box({k:'set'})},ui(x){const[k,v]=x.split(':');UI[k]=v;try{localStorage.setItem('giao-dien',JSON.stringify(UI))}catch{}paint();box({k:'set',n:$('x1')?.value})},t(id){if(U.t===id)return;U.t=id;getBusy().then(()=>{if(U.t===id)draw()}).catch(e=>say(bad(e)))},d(i){const k=+i-U.d;glide(()=>{U.d=+i;draw()},k)},close(){box(null)},
   slot(h){box({k:'book',at:iso(plus(U.d),+h)})},cancel(id){box({k:'cancel',id})},mark(id){box({k:'mark',id})},credit(id){box({k:'credit',id})},edit(id){box({k:'edit',id})},
-  open(k){const[dow,hour]=k.split('-').map(Number),r={teacher_id:tid(),dow,hour},on=D.a.some(a=>a.teacher_id===tid()&&a.dow===dow&&a.hour===hour);run(()=>ok(on?db.from('availability').delete().match(r):db.from('availability').insert(r)))},
+  open(k){const[dow,hour]=k.split('-').map(Number),id=tid(),r={teacher_id:id,dow,hour},is=a=>a.teacher_id===id&&a.dow===dow&&a.hour===hour,on=D.a.some(is);
+    D.a=on?D.a.filter(a=>!is(a)):[...D.a,r];draw();ops++;line=line.then(()=>ok(on?db.from('availability').delete().match(r):db.from('availability').insert(r))).catch(e=>{say(bad(e));return load().then(draw).catch(()=>{})}).finally(()=>{ops--})},more(){U.max+=50;draw()},async fs(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{say(L('Trình duyệt này không cho bật toàn màn hình.','此浏览器不支持全屏。'))}if(U.dlg)box({k:'set',n:$('x1')?.value})},
   link(){const v=$('link').value.trim();if(v&&!/^https:\/\/\S+\.\S+/.test(v))return say(L('Link cần bắt đầu bằng https://','链接需以 https:// 开头'));run(()=>ok(v?db.from('rooms').upsert({teacher_id:tid(),link:v}):db.from('rooms').delete().eq('teacher_id',tid())),saved())},
   fill(){const id=tid(),r=[];for(let dow=0;dow<7;dow++)for(const hour of HRS)if(!D.a.some(a=>a.teacher_id===id&&a.dow===dow&&a.hour===hour))r.push({teacher_id:id,dow,hour});if(r.length)run(()=>ok(db.from('availability').insert(r)),saved())},clear(){run(()=>ok(db.from('availability').delete().eq('teacher_id',tid())),saved())},
   klass(l){if(!inApp(l))return;const r=$('room');r.innerHTML=`<div><b>${L('Phòng học','在线课堂')}</b>${btn('leave','',L('Rời lớp','离开课堂'))}</div>`;const f=document.createElement('iframe');f.title=L('Phòng học video','视频课堂');f.allow='camera; microphone; autoplay; display-capture; fullscreen';f.src=l;r.append(f);r.hidden=false;document.body.style.overflow='hidden'},leave(){const r=$('room');r.innerHTML='';r.hidden=true;document.body.style.overflow=''},
@@ -182,5 +194,5 @@ else if(danger(key))stop('Sai loại khóa, hãy dừng lại','Bạn đang dán
 else if(!/^https:\/\/\S+/.test(url)||!key)stop('Chưa nối với Supabase','Mở file config.js, dán Project URL và Publishable key vào 2 dòng trống, lưu lại rồi mở web lần nữa.');
 else{db=supabase.createClient(url,key);db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){setpw=true;draw()}});draw();run(()=>{});
   fetch(url+'/auth/v1/settings',{headers:{apikey:key}}).then(r=>r.json()).then(j=>{cfg={google:!!j.external?.google,off:!!j.disable_signup};if(!me&&!wait&&!$('em')?.value)draw()}).catch(()=>{});
-  const tick=()=>{if(!me||setpw||wait||document.hidden||$('dlg').open||/^(link)$/.test(document.activeElement?.id))return;load().then(draw).catch(()=>{})};setInterval(tick,30000);document.addEventListener('visibilitychange',tick)}
+  const tick=()=>{if(!me||setpw||wait||ops||document.hidden||$('dlg').open||/^(link)$/.test(document.activeElement?.id))return;const o=sig;load().then(()=>{if(sig!==o||Date.now()-drawn>3e5)draw()}).catch(()=>{})};setInterval(tick,30000);document.addEventListener('visibilitychange',tick)}
 }
