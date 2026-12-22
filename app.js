@@ -39,7 +39,7 @@ const NAV={student:[['home','Trang chủ','首页'],['book','Đặt lịch','约
 const view=()=>{const n=NAV[me.role];return n.find(x=>x[0]===U.view)||n[0]};
 const live=b=>b.status==='booked'&&end(b)>Date.now();
 const roomOf=b=>{const r=D.r.find(r=>r.teacher_id===b.teacher_id);return /^https:\/\//.test(r?.link||'')?r.link:''};
-const inApp=l=>/^https:\/\/[a-z0-9-]+\.daily\.co\/[\w-]+(\?|$)/i.test(l);
+const inApp=l=>/^https:\/\/[a-z0-9-]+\.(daily\.co|digitalsamba\.com)\/[\w-]+\/?(\?|$)/i.test(l);
 const joinA=(l,c)=>!l?'':inApp(l)?btn('klass',l,L('Vào lớp','进入课堂'),c):`<a class="${c}" href="${esc(l)}" target="_blank" rel="noopener">${L('Vào lớp','进入课堂')}</a>`;
 const left=b=>{const h=Math.floor((at(b)-Date.now())/36e5);return h<0?L('Đang diễn ra','正在上课'):h<1?L('Còn dưới 1 giờ','不到 1 小时后开始'):h<24?L(`Còn ${h} giờ nữa`,`${h} 小时后开始`):L(`Còn ${Math.floor(h/24)} ngày ${h%24} giờ`,`${Math.floor(h/24)} 天 ${h%24} 小时后开始`)};
 const nil=(c,t,p,b='')=>`<div class="nil">${tz(c)}<h3>${t}</h3><p class="m">${p}</p>${b}</div>`;
@@ -49,7 +49,7 @@ function hours(){
   const id=tid(),W=[1,2,3,4,5,6,0],n=N(),room=D.r.find(r=>r.teacher_id===id),mt=new Set(D.a.filter(a=>a.teacher_id===id).map(a=>a.dow+'-'+a.hour));
   if(!id)return `<section>${nil('老师',L('Chưa có giáo viên','暂无老师'),L('Vào mục Thành viên, bấm Sửa ở một người rồi chọn chuyển thành giáo viên.','请在“成员”中点击“编辑”，把某人设为老师。'),btn('view','people',L('Tới mục Thành viên','前往成员'),'go'))}</section>`;
   return `${me.role==='admin'?`<section><label>${L('Mở giờ cho giáo viên','为老师设置时间')}${sel('tc',D.t.map(t=>[t.id,t.display_name]),id)}</label></section>`:''}<div class="cols"><section><h2>${L('Giờ dạy hằng tuần','每周授课时间')}</h2><p class="m">${L('Ô xanh là giờ học viên đặt được. Bấm vào ô để mở hoặc đóng.','蓝色为可预约时间，点击可开放或关闭。')}</p><div class="act">${btn('fill','',L('Mở tất cả giờ','全部开放'),mt.size?'':'go')}${mt.size?btn('clear','',L('Đóng tất cả','全部关闭')):''}</div><div class="grid"><span></span>${W.map(d=>`<b>${n[d]}</b>`).join('')}${HRS.map(h=>`<span>${h}:00</span>`+W.map(d=>{const k=d+'-'+h,o=mt.has(k);return `<button data-a="open" data-id="${k}" class="${o?'on':''}" aria-pressed="${o}" aria-label="${n[d]} ${h}:00">${o?'✓':''}</button>`}).join('')).join('')}</div></section>
-<section><h2>${L('Link lớp học','课堂链接')}</h2><label>${L('Link phòng Daily, VooV, Google Meet hoặc Zoom','Daily、腾讯会议、Google Meet 或 Zoom 链接')}<input id="link" type="url" placeholder="https://" value="${esc(room?.link)}"></label><p class="m">${L('Link Daily (dạng ten.daily.co/phong) mở phòng học ngay trong web. Link khác sẽ mở ứng dụng riêng.','Daily 链接（如 ten.daily.co/phong）会在网站内直接打开课堂，其他链接会打开对应的应用。')}</p><div>${btn('link','',L('Lưu link','保存链接'),'go')}</div></section></div>`}
+<section><h2>${L('Link lớp học','课堂链接')}</h2><label>${L('Link phòng Digital Samba, Google Meet, VooV hoặc Zoom','Digital Samba、腾讯会议、Google Meet 或 Zoom 链接')}<input id="link" type="url" placeholder="https://" value="${esc(room?.link)}"></label><p class="m">${L('Link Digital Samba (dạng ten.digitalsamba.com/phong) mở phòng học ngay trong web. Link khác sẽ mở ứng dụng riêng.','Digital Samba 链接（如 ten.digitalsamba.com/phong）会在网站内直接打开课堂，其他链接会打开对应的应用。')}</p><div>${btn('link','',L('Lưu link','保存链接'),'go')}</div></section></div>`}
 function item(b,role){
   const now=Date.now(),on=b.status==='booked',up=live(b),t=T(b.teacher_id),s=P(b.student_id),d=vn(b.starts_at);let a='';
   if(up&&role!=='m')a+=joinA(roomOf(b),'go');
