@@ -201,7 +201,7 @@ ${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id=
 ${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','青花')],['son','#c22f24',L('Đỏ son','朱红')],['ngoc','#0f7d6b',L('Ngọc','翡翠')],['tim','#7a42c2',L('Tím','紫色')]].map(([x,c,n])=>b('color',x,`<i style="--c:${c}"></i>`,n)).join('')}</div>`)}
 ${row(L('Cỡ chữ','字号'),seg('size',[['nho',L('Nhỏ','小')],['vua',L('Vừa','中')],['lon',L('To','大')]]))}${row(L('Hoa văn','青花纹样'),pick('hoavan',[['don',L('Mẫu đơn lam','青花牡丹')],['sen',L('Dây hoa sen','缠枝莲')],['canh',L('Cánh sen','莲瓣')],['song',L('Sóng nước','海水')],['bang',L('Băng mai','冰梅')],['mau',L('Mẫu đơn trắng','蓝地牡丹')],['lam',L('Sen men lam','蓝地莲花')],['may',L('Mây lành','祥云')],['nui',L('Núi và sóng','海水江崖')]]))}${row(L('Cây góc phải','角落花枝'),pick('cay',[['tu',L('Tự đổi','自动更换')],['dao',L('Hoa đào','桃花')],['mai',L('Mai vàng','黄梅')],['truc',L('Trúc','翠竹')],['dang',L('Tử đằng','紫藤')],['den',L('Đèn lồng','灯笼')]]))}${row(g,sw('glass',g))}${row(m,sw('fx',m))}${row(au,seg('snd',[['tat',L('Tắt','关')],['vua',L('Vừa','中')],['to',L('To','大')]]))}${full()}</div>
 ${me&&!DEMO?`<p class="m">${L('Cài đặt được lưu theo tài khoản, mở máy khác vẫn giữ nguyên.','设置随账号保存，换设备也会保留。')}</p>`:''}
-<p class="m ver">${L('Phiên bản 37','版本 37')}</p>
+<p class="m ver">${L('Phiên bản 42','版本 42')}</p>
 ${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 // Cay o goc khong de len o chu: lay cho trong ben phai hoac phia tren o chu, cho nao rong hon thi dung
 function cayFit(){const m=document.querySelector('.mai'),h=$('hero');if(!m||!h)return;m.style.width='';const t=h.querySelector('.next .tz');if(!t)return;const r=t.getBoundingClientRect(),b=m.getBoundingClientRect(),W=document.documentElement.clientWidth;if(!r.width||!b.width||b.bottom<=r.top||b.left>=r.right)return;
@@ -514,16 +514,17 @@ const liveOff=()=>/teacher|admin/.test(me.role)&&D.lv&&!onair()?`<section class=
 let lvSee=true;const lhome=()=>me&&!setpw&&view()[0]==='home';
 let lfl=null;const calm=()=>UI.fx==='tat'||matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lmode(m){if(m)LV.m=m;const r=document.documentElement,b=$('live'),k=!LV.u?'':LV.m==='mini'||!lhome()?'mini':lvSee?'big':'float',o=r.dataset.live||'';if(!k)return;
-  const w=lwin(),mv=o&&(o==='big')!==(k==='big'),r0=mv&&w?.getBoundingClientRect(),h0=b.offsetHeight;if(mv){lfl?.cancel();lfl=null;w?.classList.add('fly');if(o==='big')LP.def=true}
-  if(k==='float'&&o==='big')b.style.height=h0+'px';if(k!=='float')b.style.height='';if(k==='mini')lvSee=true;r.dataset.live=k;const h=b.querySelector('.lh');if(h&&(k!==h.dataset.k||U.lang!==h.dataset.l)){h.dataset.k=k;h.dataset.l=U.lang;h.innerHTML=lhead()}
+  const w=lwin(),mv=o&&(o==='big')!==(k==='big'),r0=mv&&w?.querySelector('.ls').getBoundingClientRect(),h0=b.offsetHeight;if(mv){lfl?.cancel();lfl=null;w?.classList.add('fly');if(o==='big')LP.def=true}
+  if(k==='float'&&o==='big')b.style.height=h0+'px';if(k!=='float')b.style.height='';if(k==='mini')lvSee=true;r.dataset.live=k;const h=b.querySelector('.lh');if(h&&(k!==h.dataset.k||U.lang+me?.id+onair()?.ends_at!==h.dataset.l)){h.dataset.k=k;h.dataset.l=U.lang+me?.id+onair()?.ends_at;h.innerHTML=lhead()}
   if(k!==o)lplace();if(!mv||!w)return;if(vtOn||calm()){w.offsetWidth;w.classList.remove('fly');return}
   // bay em tu cho cu sang cho moi, phan lich ben duoi truot theo
-  const t={duration:620,easing:'cubic-bezier(.3,.75,.15,1)'},r1=w.getBoundingClientRect(),h1=b.offsetHeight,a=lfl=w.animate([{transformOrigin:'0 0',transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`},{transformOrigin:'0 0',transform:'none'}],t);
+  const t={duration:620,easing:'cubic-bezier(.3,.75,.15,1)'},r1=w.getBoundingClientRect(),q1=w.querySelector('.ls').getBoundingClientRect(),kk=r0.width/q1.width,h1=b.offsetHeight,a=lfl=w.animate([{transformOrigin:'0 0',transform:`translate(${r0.left-r1.left-(q1.left-r1.left)*kk}px,${r0.top-r1.top-(q1.top-r1.top)*kk}px) scale(${kk})`},{transformOrigin:'0 0',transform:'none'}],t);
   if(lhome()&&Math.abs(h1-h0)>2)b.animate([{height:h0+(k==='mini'?innerWidth<800?14:24:0)+'px'},{height:h1+'px'}],t);a.finished.catch(()=>{}).then(()=>{if(lfl===a){lfl=null;w.classList.remove('fly')}})}
 let lvR=1,lvHold=0;const lchk=()=>{if(!LV.u||document.documentElement.dataset.live==='mini'||Date.now()<lvHold)return;const v=lvR>=(lvSee?.35:.6);if(v!==lvSee){lvSee=v;lmode()}},lhold=()=>{lvR=1;lvHold=Date.now()+950;setTimeout(lchk,980)};
 new IntersectionObserver(a=>{const x=a.at(-1);if(!LV.u||!x.boundingClientRect.height)return;lvR=x.intersectionRatio;lchk()},{rootMargin:(innerWidth<800?0:-88)+'px 0px 0px 0px',threshold:[0,.2,.35,.6,.8,1]}).observe($('live'));
 const lhead=()=>{const x=onair()||{},big=document.documentElement.dataset.live==='big',V=(a,p,t)=>vic(`button type="button" data-a="${a}" class="vi"`,p,t),tag=`<span class="ltag"><i></i>${L('LIVE','直播')}</span><b>${esc(x.title||'')}</b>`;
-  return big?tag+vic(`a class="vi" href="${esc(LV.u)}" target="_blank" rel="noopener"`,IOUT,L('Mở trong ','在 ')+(emb(LV.u)?.n||'')+L('',' 中打开'))+(document.fullscreenEnabled&&!DEMO?V('lvfs',IFS,L('Toàn màn hình','全屏')):'')+V('lvmin','M4 5h16v14H4zM12 13h6v4h-6z',L('Cho nổi trên màn hình','悬浮播放'))+V('lvx','M6 6l12 12M18 6L6 18',L('Đóng video','关闭视频'))
+  const vl=(o,p,t,n)=>`<${o} class="vi" aria-label="${t}" title="${t}">${svg(p)}<span>${n||t}</span></${o.split(' ')[0]}>`,B=(a,p,t,n)=>vl(`button type="button" data-a="${a}"`,p,t,n),mine=x.url&&!SV&&/teacher|admin/.test(me?.role)&&myLive(x);
+  return big?tag+`<small class="lin">${x.ends_at?L('Đến ','至 ')+hm(lend(x)):''}${x.by_name?' · '+esc(x.by_name):''}</small>`+vl(`a href="${esc(LV.u)}" target="_blank" rel="noopener"`,IOUT,L('Mở trong ','在 ')+(emb(LV.u)?.n||'')+L('',' 中打开'))+(document.fullscreenEnabled&&!DEMO?B('lvfs',IFS,L('Toàn màn hình','全屏')):'')+B('lvmin','M4 5h16v14H4zM12 13h6v4h-6z',L('Cho nổi trên màn hình','悬浮播放'),L('Cho nổi','悬浮播放'))+B('lvx','M6 6l12 12M18 6L6 18',L('Đóng video','关闭视频'))+(mine?`<div class="lho">${x.ends_at?btn('lvadd','',L('Thêm 15 phút','延长15分钟')):''}${btn('lvend','',L('Dừng','结束'))}</div>`:'')
     :`<div class="lg" tabindex="0" role="group" aria-label="${L('Kéo để di chuyển cửa sổ, hoặc dùng phím mũi tên','拖动可移动窗口，也可使用方向键')}">${tag}</div>`+V('lvsz','M4 14v6h6M20 10V4h-6M4 20l6.5-6.5M20 4l-6.5 6.5',L('Đổi cỡ cửa sổ','调整窗口大小'))+V('lvbig','M4 5h16v14H4zM4 9.5h16',L('Đưa về trang chủ','回到首页大窗口'))+V('lvx','M6 6l12 12M18 6L6 18',L('Đóng video','关闭视频'))};
 // Cua so noi: x, y la ti le 0..1 trong vung cho phep, nho theo tung may
 const LP={x:.5,y:0,s:1};try{const o=JSON.parse(localStorage.getItem('zhibo-noi'));if([0,1,2].includes(o?.s))LP.s=o.s}catch{}
@@ -540,10 +541,12 @@ addEventListener('resize',lplace);
   lv.addEventListener('pointerup',e=>{if(g&&e.timeStamp-g.t>90)g.vx=g.vy=0;fin(e)});lv.addEventListener('pointercancel',fin);lv.addEventListener('lostpointercapture',fin);
   lv.addEventListener('dblclick',e=>{if(lflo()&&e.target.closest('.lg'))act.lvsz()});
   lv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k||!lflo()||!e.target.closest('.lg'))return;e.preventDefault();LP.def=false;for(const[i,c]of[[0,'x'],[1,'y']])LP[c]=Math.min(1,Math.max(0,LP[c]+k[i]*.12));lplace();lsave()})}
-// Dang zhibo thi trang chu tu phat, tat tieng. Nguoi xem bam tat thi chi con thanh mong, toi buoi moi moi tu phat lai
-const lkey=()=>onair()?.started_at||'',loff=()=>{LV.bye=lkey();try{localStorage.setItem('zhibo-tat',LV.bye)}catch{}};try{LV.bye=localStorage.getItem('zhibo-tat')||''}catch{}
+// Dang zhibo thi vao web la tu phat, tat tieng. Bam tat thi chi con thanh mong cho toi lan vao sau
+const lkey=()=>onair()?.started_at||'',loff=()=>{LV.bye=lkey()};
+// Chi nho trong lan vao nay: tai lai trang, hoac quay lai sau 3 phut, thi lai tu mo
+{let h=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h=Date.now();else if(h&&Date.now()-h>18e4&&LV.bye){LV.bye='';lauto();if(LV.u)draw()}})}
 const lmute=(u,m)=>/youtube/.test(u)?u+(m?'&mute=1':''):/[?&]mute=0/.test(u)?u.replace('mute=0','mute='+(m?1:0)):u;
-function lauto(){const x=onair();if(LV.u||!x||LV.bye===x.started_at||!lhome()||!$('room').hidden||navigator.connection?.saveData||!lsrc(x.url))return;lopen(true)}
+function lauto(){const x=onair();if(LV.u||!x||LV.bye===x.started_at||!lhome()||!$('room').hidden||!lsrc(x.url))return;lopen(true)}
 function lopen(mu){const x=onair(),e=x&&lsrc(x.url);if(!e)return;LV.u=x.url;LV.mu=!!mu&&(DEMO||lmute(e.u,1)!==e.u);const b=$('live');b.innerHTML=`<div class="lw"><div class="lh"></div><div class="ls"></div></div>`;const st=b.querySelector('.ls');
   if(DEMO)st.innerHTML=`<p>${L('Bản xem thử không nhúng được video. Trên web thật, buổi trực tiếp hiện tại đây.','演示版无法内嵌视频，正式网站会在这里播放直播。')}</p>`;
   else{const f=document.createElement('iframe');f.title=x.title;f.allow='fullscreen; picture-in-picture; encrypted-media; autoplay';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=lmute(e.u,LV.mu);st.append(f)}
