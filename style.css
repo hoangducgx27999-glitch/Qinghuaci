@@ -519,3 +519,17 @@ html:not([data-out]) #hero:not(.sub) h1{font-size:28px!important;line-height:1.2
 .zpk button{padding:0!important;overflow:hidden;background:none}.zpk div+p{margin-top:16px}.znm{margin:6px 0 0;text-align:center;font-weight:700}
 
 .av.nv{background-size:cover;background-position:center;border-radius:50%}.dr .nv,.row .nv,.pic .nv{border-radius:50%}
+/* dang live tren laptop: gio, chu, o ten, nut xep chung mot hang nen khong the de len nhau */
+@media(min-width:800px){:is([data-live=big],[data-live=float]) #hero:not(.sub) .next{display:grid;grid-template-columns:auto minmax(0,max-content) minmax(min-content,1fr) auto;gap:0 14px;align-items:center}
+:is([data-live=big],[data-live=float]) #hero:not(.sub) .next>div:first-child{display:contents}
+:is([data-live=big],[data-live=float]) #hero:not(.sub) .next>.tz{position:static;translate:none;grid-column:3;grid-row:1/3;justify-self:center;--s:min(64px,calc((min(1010px,100vw - 60px) - 800px)/3.2))}
+:is([data-live=big],[data-live=float]) #hero:not(.sub) .act{grid-column:4}
+:is([data-live=big],[data-live=float]) #hero:has(.next>.tz):not(.sub) h1{max-width:70%}}
+@media(min-width:800px) and (max-width:1019px){:is([data-live=big],[data-live=float]) #hero:not(.sub) .next>.tz{display:none}}
+@media(min-width:800px){#hero .next>.tz:has(>:nth-child(4)){--s:clamp(48px,7vw,94px)}:is([data-live=big],[data-live=float]) #hero:not(.sub) .next>.tz:has(>:nth-child(4)){--s:min(48px,calc((min(1010px,100vw - 60px) - 800px)/4.3))}}
+@media(max-width:619px){.lvb.own{gap:10px 8px}.lvb.own :is(button,.cta){flex:1 1 auto;min-width:max-content;padding-inline:10px;font-size:15px}}
+
+.gm .ltag{background:#1f3db3}.gm .ltag i{background:#ffd24a}.lvd.gd0{background:#e0a21a!important;animation:none}.gm .ls{background:linear-gradient(#2f7fe0,#8fd0ff 60%,#ffeef2)}.gm #gml{flex:none;width:auto;min-width:max-content;min-height:44px;margin:0 2px 0 0;padding:4px 8px;border:0;border-radius:22px;background:#ffffff8f;color:inherit;font-size:14px;font-weight:600;box-shadow:none}[data-mode=dark] .gm #gml{background:#ffffff24}.gm #gml option{color:#121b47;background:#fff}
+@media(min-width:800px){[data-live=big] .lw.gm{width:min(100%,max(660px,calc(60vh*16/9)))}}
+@media(max-width:799px){[data-live=big] .gm .lh b{display:none}[data-live=big] .gm #gml{margin-left:auto}[data-live=big] .gm .ls{aspect-ratio:auto;height:clamp(410px,118vw,470px)}}@media(min-width:620px) and (max-width:799px){[data-live=big] .gm .ls{height:auto;aspect-ratio:16/10}[data-live=big] .gm .lh b{display:block}}
+@media(max-width:359px){[data-live=big] .gm [data-a=lvmin]{display:none}.gm .ltag{padding:0 7px;font-size:11px}.gm #gml{padding:4px 5px;font-size:13px}}
