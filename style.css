@@ -480,3 +480,33 @@ dialog[data-k=xv]{overflow:hidden}@media(min-width:800px){dialog[data-k=xv]{widt
 #svb select{max-width:190px}#svb optgroup{color:#121b47;background:#fff}
 @media(max-width:480px){.dtc{justify-content:flex-start}}
 dialog[data-k=svm] .cd{display:grid;gap:12px}dialog[data-k=svm] .cd p{margin:0}
+/* chon giao vien: mot hang ngang */
+.tst{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:4px 8px;overscroll-behavior-x:contain}.tst::-webkit-scrollbar{display:none}@media(hover:hover){.tst{scrollbar-width:thin}}
+main .tst button{flex:0 0 68px;width:68px;border:0;background:none!important;box-shadow:none!important;padding:4px 2px;min-height:0;display:grid;justify-items:center;align-content:start;gap:6px;border-radius:14px;color:var(--mute);font-size:13px;font-weight:500;line-height:1.25}
+.tst .tz{--s:56px;border-radius:50%!important;outline:3px solid transparent;outline-offset:2px}.tst [aria-pressed=true] .tz{outline-color:var(--blue)}.tst button>span:last-child{max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}main .tst [aria-pressed=true]{color:var(--ink);font-weight:700}
+.tsec{gap:8px!important}.tpc.tpl{align-items:center;margin-top:6px;padding:10px 14px;border-radius:16px;background:var(--soft);gap:8px 12px}.tpl>div:first-child{gap:1px}.tpl h3,.tpl p{margin:0}.tpl .abt.cl{-webkit-line-clamp:1;font-size:14.5px}.tpc.tpl>.act{flex:0 1 auto;margin:0}.tpl .act button{min-height:38px;padding:4px 12px;font-size:14px;gap:6px}
+@media(max-width:560px){.tpc.tpl{flex-wrap:nowrap;gap:10px}.tpl>div:first-child{flex:1 1 0}.tpl>.act{flex:none!important;flex-wrap:nowrap}.tpl .act button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}.tpl .act button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tpl .frs{font-size:13px;max-width:92px}}
+/* trang dang nhap tren laptop: phong canh trai het man hinh, hai ben can doi quanh bang */
+@media(min-width:1000px){[data-out]{--lt:max(80px,calc((100dvh - 590px)*.42));--le:max(28px,calc((100vw - 1240px)/2));--cw:calc(50vw - 220px - var(--le))}
+[data-out] body{padding-bottom:0}[data-out] header{min-height:max(100dvh,680px);border-radius:0;--bo:0px}[data-out] header::after{display:none}
+[data-out] .top{max-width:none;width:auto;margin:0;padding-inline:var(--le)}
+[data-out] main.w{position:absolute;inset:var(--lt) 0 auto;margin:0 auto}
+[data-out] #hero,[data-out] #hero:has(.next>.tz){position:static;min-height:0;padding:0}
+[data-out] #hero h1,[data-out] #hero:has(.next>.tz) h1,[data-out] #hero .next{position:absolute;top:calc(var(--lt) + 232px);translate:0 -50%;width:var(--cw);max-width:none;margin:0;box-sizing:border-box;padding-inline:8px}
+[data-out] #hero h1{left:var(--le);text-align:center;text-wrap:balance;word-break:keep-all;font-size:clamp(29px,2.75vw,42px)!important;line-height:1.32}
+[data-out] #hero .next{right:var(--le);left:auto;display:flex;justify-content:center;background:none}[data-out] #hero .next>.tz{position:static;margin:0;--s:min(96px,calc((var(--cw) - 40px)/3.3))}
+[data-out] .wave{height:110px}[data-out] .hills{height:clamp(190px,28vh,300px);bottom:76px;transform:none}[data-out] .hills>circle.tr{translate:-690px 0}
+[data-out] .mai{display:block;top:78px;width:clamp(170px,16vw,280px)}}
+@media(max-width:799px){#hero.sub h1{position:relative;top:-9px}#hero.sub{padding-bottom:104px}}
+@media(max-width:799px){[data-out] #hero h1{font-size:23px!important;line-height:1.3;word-break:keep-all;text-wrap:balance}
+.top #lang,.top button#lang{width:auto!important;min-width:0;height:var(--tb,42px);border-radius:12px!important;padding:0 10px!important;white-space:nowrap;font-size:14px;line-height:1;flex:none}}
+@media(max-width:374px){[data-out] #hero h1{font-size:20px!important}}
+@media(max-width:359px){.top #lang,.top button#lang{padding:0 7px!important;font-size:13px}}
+/* cac bang kinh long: nen loang mau nhe, bat tat trong Cai dat */
+[data-kinh=bat]{--n1:color-mix(in srgb,var(--glow) 78%,var(--page));--n2:color-mix(in srgb,var(--glow2) 62%,var(--page));--n3:color-mix(in srgb,var(--glow) 60%,var(--page))}[data-kinh=bat][data-color=lam]{--n1:#a9c0ff;--n2:#ffd3cf;--n3:#b8ecf0}[data-mode=dark][data-kinh=bat][data-color=lam]{--n1:#2a3fa8;--n2:#5a2450;--n3:#0f4c5e}
+[data-kinh=bat] body{background:transparent}[data-kinh=bat] body::before{content:"";position:fixed;inset:0 0 auto;height:100lvh;z-index:-2;pointer-events:none;background:radial-gradient(42vmax 34vmax at 8% 38%,var(--n1) 0,transparent 70%),radial-gradient(36vmax 30vmax at 96% 58%,var(--n2) 0,transparent 70%),radial-gradient(40vmax 32vmax at 30% 104%,var(--n3) 0,transparent 70%),var(--page)}
+[data-kinh=bat]:not([data-vt]) main,[data-kinh=bat]:not([data-vt]) main.w{view-transition-name:none}[data-kinh=bat] :is(main section:not(section section,.gate),main .nums,main .dgo,main .set,.dbar){background:linear-gradient(135deg,#ffffffb8,#ffffff6b 48%,#ffffff9e);border:1px solid #ffffffe0;border-radius:24px;box-shadow:inset 0 1.5px 1px #fff,inset 1px 0 1px #ffffffb0,inset 0 -10px 22px #ffffff66,inset 0 -1px 1px #7f9bff40,0 14px 36px #1b3fb524}[data-mode=dark][data-kinh=bat] :is(main section:not(section section,.gate),main .nums,main .dgo,main .set,.dbar){background:linear-gradient(135deg,#2b387f8c,#161f5659 48%,#2b387f80);border:1px solid #ffffff30;box-shadow:inset 0 1.5px 1px #ffffff70,inset 1px 0 1px #ffffff26,inset 0 -10px 22px #ffffff0d,inset 0 -1px 1px #ffffff20,0 14px 36px #00000066}
+[data-kinh=bat]:not([data-lite]) :is(main>:first-child:not(.cols,.dtv,.gate),main>.cols:first-child>*,main>:nth-child(2):not(.cols,.gate),.dbar){-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+[data-kinh=bat] .dbar{background:color-mix(in srgb,var(--card) 82%,transparent)}[data-kinh=bat] main .dls,[data-kinh=bat] main .tsec{border-radius:24px}
+/* loi chao trang chu nho lai */
+html:not([data-out]) #hero:not(.sub) h1{font-size:28px!important;line-height:1.25}@media(max-width:799px){html:not([data-out]) #hero:not(.sub) h1{font-size:21px!important}}
