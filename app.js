@@ -217,7 +217,7 @@ ${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id=
 ${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','青花')],['son','#c22f24',L('Đỏ son','朱红')],['ngoc','#0f7d6b',L('Ngọc','翡翠')],['tim','#7a42c2',L('Tím','紫色')]].map(([x,c,n])=>b('color',x,`<i style="--c:${c}"></i>`,n)).join('')}</div>`)}
 ${row(L('Cỡ chữ','字号'),seg('size',[['nho',L('Nhỏ','小')],['vua',L('Vừa','中')],['lon',L('To','大')]]))}${row(L('Hoa văn','青花纹样'),pick('hoavan',[['don',L('Mẫu đơn lam','青花牡丹')],['sen',L('Dây hoa sen','缠枝莲')],['canh',L('Cánh sen','莲瓣')],['song',L('Sóng nước','海水')],['bang',L('Băng mai','冰梅')],['mau',L('Mẫu đơn trắng','蓝地牡丹')],['lam',L('Sen men lam','蓝地莲花')],['may',L('Mây lành','祥云')],['nui',L('Núi và sóng','海水江崖')]]))}${row(L('Cây góc phải','角落花枝'),pick('cay',[['tu',L('Tự đổi','自动更换')],['dao',L('Hoa đào','桃花')],['mai',L('Mai vàng','黄梅')],['truc',L('Trúc','翠竹')],['dang',L('Tử đằng','紫藤')],['den',L('Đèn lồng','灯笼')]]))}${row(g,sw('kinh',g))}${row(m,sw('fx',m))}${row(au,seg('snd',[['tat',L('Tắt','关')],['vua',L('Vừa','中')],['to',L('To','大')]]))}${full()}</div>
 ${me&&!DEMO?`<p class="m">${L('Cài đặt được lưu theo tài khoản, mở máy khác vẫn giữ nguyên.','设置随账号保存，换设备也会保留。')}</p>`:''}
-<p class="m ver">${L('Phiên bản 59','版本 59')}</p>
+<p class="m ver">${L('Phiên bản 61','版本 61')}</p>
 ${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 // Cay o goc khong de len o chu: lay cho trong ben phai hoac phia tren o chu, cho nao rong hon thi dung
 function cayFit(){const m=document.querySelector('.mai'),h=$('hero');if(!m||!h)return;m.style.width='';const t=h.querySelector('.next .tz');if(!t)return;const r=t.getBoundingClientRect(),b=m.getBoundingClientRect(),W=document.documentElement.clientWidth;if(!r.width||!b.width||b.bottom<=r.top||b.left>=r.right)return;
@@ -277,11 +277,11 @@ function draw(){
   if(DEMO&&me){$('who').innerHTML=D.p.map(p=>`<option value="${p.id}"${p.id===me.id?' selected':''}>${esc(p.full_name)}${({student:L(' · Học viên',' · 学员'),teacher:L(' · Giáo viên',' · 老师'),guest:L(' · Chỉ xem',' · 仅查看')})[p.role]||''}</option>`).join('');$('demot').textContent=L('Bản xem thử, dữ liệu mẫu','演示版，示例数据')}
   if(inn){hero();cayFit();if(view()[0]==='wall'&&D.m[0])try{localStorage.setItem('loi-nhan',D.m[0].id)}catch{}}else{$('hero').className='w';$('hero').innerHTML=`<h1>${L('Học tiếng Trung đúng giờ bạn chọn','选好时间，和老师一起学汉语')}</h1><div class="next">${tz("学汉语")}</div>`}
   const hv=inn&&view()[0]==='home';$('app').innerHTML=inn?(hv?liveBar()+liveOff():'')+(view()[0]==='wall'?wall:({student,teacher,admin,guest})[me.role])():DEMO?'':boot&&!RESET?'<div class="sk"></div><div class="sk"></div>':relog&&!RESET&&!setpw?reconn():gate();document.documentElement.toggleAttribute('data-out',!inn&&!DEMO);if(f&&$(f)){$(f).focus({preventScroll:true});if(f==='q'||f==='wp'||f==='fq')$(f).setSelectionRange(999,999)}}
-let vtOn=false,vtNow=null;
+let vtOn=false;
 function glide(fn,dir=0){
   const r=document.documentElement;r.dataset.dir=dir>0?'f':dir<0?'b':'n';
   if(UI.fx==='tat'||!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
-  vtOn=true;r.dataset.vt='';const t=vtNow=document.startViewTransition(fn);t.finished.catch(()=>{}).then(()=>{vtOn=false;if(vtNow===t)delete r.dataset.vt});t.ready.catch(()=>{});t.finished.catch(()=>{})}
+  vtOn=true;const t=document.startViewTransition(fn);t.finished.catch(()=>{}).then(()=>{vtOn=false});t.ready.catch(()=>{});t.finished.catch(()=>{})}
 function box(d){U.dlg=d;const el=$('dlg');if(!d){el.close();return}
   const b=D.b.find(x=>x.id===d.id),s=P(d.id);let h,body,y=L('Lưu','保存');
   if(d.k==='book'){h=L('Xác nhận đặt lịch?','确认预约？');body=`<p>${esc(T(U.t).display_name)}<br><b>${when({starts_at:d.at})}</b></p>${bookNote(d)}<p class="m">${L('Trừ 1 buổi.','扣除 1 课时。')}</p>`;y=L('Đặt lịch','确认预约')}
@@ -967,6 +967,8 @@ Object.assign(act,{dt(k){U.dt=k;U.q='';if(k==='log')LG=null;if(k==='luu')SN=null
  tr(i){run(async()=>{await ok(db.rpc('trash_restore',{p_grp:+i}));TR=FX=LG=null;fullAt=0;for(const k in LD)delete LD[k]},L('Đã khôi phục','已恢复'))},
  async xl(k){if(wait)return;say(L('Đang tạo file...','正在生成文件……'));try{const[b,n]=k==='xv'?[XV.sh,XV.n]:await mkXl(k);saveFile(xlsxOf(b),n);say(DEMO?L('Đã tạo file. Bản xem thử có thể chặn tải về, web thật tải được.','文件已生成。预览版可能阻止下载，正式网站可以下载。'):L('Đã tải ','已下载 ')+n);sfx('ok')}catch(e){say(bad(e));sfx('err')}}});
 Object.assign(act,{async xv(k){if(wait)return;try{const[sh,n]=await mkXl(k);XV={k,sh,n,i:0,q:'',c:null,d:1,m:U.dm||dkey(plus(0)).slice(0,7)};box({k:'xv'})}catch(e){say(bad(e));sfx('err')}},xvs(i){i=+i;if(XV.c===i)XV.d>0?XV.d=-1:XV.c=null;else{XV.c=i;XV.d=1}xvDraw()},xvi(i){XV.i=+i;XV.c=null;XV.q='';box({k:'xv'})},xvd(){act.xl('xv')}});
+
+new IntersectionObserver(a=>a.at(-1).target.classList.toggle('khuat',!a.at(-1).isIntersecting)).observe(document.querySelector('header'));
 const go={
   leave:()=>[async()=>quit(),L('Đã rời lớp','已离开课堂')],
   delp:d=>[async()=>{await ok(db.from('posts').delete().eq('id',+d.id));D.m=D.m.filter(p=>p.id!==+d.id&&p.parent_id!==+d.id)},L('Đã xóa','已删除'),true],
