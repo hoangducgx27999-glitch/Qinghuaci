@@ -181,8 +181,10 @@ function admin(){if(view()[0]==='stat')return statV();if(view()[0]==='files')ret
 <section><h2>${L('Giáo viên','老师')} (${realT().length})</h2>${realT().map(t=>`<div class="row">${avT(t)}<div><h3>${esc(t.display_name)}</h3><p class="m">${esc(t.bio)}</p></div><div class="act nw tac">${hasPf()?btn('tp',t.id,L('Hồ sơ','简介')):''}${btn('active',t.id,t.active?L('Tạm ẩn','隐藏'):L('Hiện lại','显示'))}${edit(t.id)}</div></div>`).join('')||none(L('Chưa có. Bấm Sửa ở một người rồi chọn chuyển thành giáo viên.','暂无。点击某人的“编辑”，再设为老师。'))}</section></div>`}
   if(v==='all')return `${D.l?'':`<p class="warn">${L('Chạy file cap-nhat-tat-ca.sql trong Supabase để có phần bài học và tài liệu.','请在 Supabase 运行 cap-nhat-tat-ca.sql 以启用课程内容和资料。')}</p>`}<section><label>${L('Lọc theo giáo viên','按老师筛选')}${sel('f',[['',L('Tất cả','全部')],...D.t.map(t=>[t.id,t.display_name])],U.f)}</label></section>${monthView()}<section><h2>${L('Danh sách sắp tới','即将上课')}</h2>${list([...todo,...up].filter(f),'m',L('Không có lịch nào.','暂无预约。'))}</section>`;
   return ''}
-const UI0={theme:'auto',color:'lam',kinh:'bat',size:'vua',fx:'bat',snd:'vua',full:'bat',hoavan:'don',cay:'tu'};let UI={...UI0};
-try{const o=JSON.parse(localStorage.getItem('giao-dien'))||{};for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k]}catch{}
+const UI0={theme:'auto',color:'lam',kinh:'bat',size:'vua',fx:'bat',snd:'vua',full:'bat',hoavan:'song',cay:'tu',hvm:'co'};let UI={...UI0};
+// Mac dinh moi la Song nuoc. Ai con de mau don tu mac dinh cu thi doi theo, sau do tu chon lai thi giu
+const hvMoi=o=>{if(!o.hvm&&o.hoavan==='don')o.hoavan='song';return o};
+try{const o=hvMoi(JSON.parse(localStorage.getItem('giao-dien'))||{});for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k]}catch{}
 const mq=matchMedia('(prefers-color-scheme:dark)'),host=()=>DEMO&&document.documentElement.dataset.theme;
 // Cay o goc: 3 ngay doi mot lan; Tet, Nguyen tieu va Trung thu treo den long
 function cayTu(t=new Date(Date.now()+7*36e5)){try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(t).map(x=>[x.type,x.value])),m=parseInt(p.month),d=+p.day;if(m===12&&d>=20||m===1&&d<=16||m===8&&d>=10&&d<=16)return'den'}catch{}return['dao','mai','truc','dang'][Math.floor(t/2592e5)%4]}
@@ -203,7 +205,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 // Luu cai dat theo tai khoan
 let pfT,pfU='',pfS='';const PK=()=>({...UI,lang:U.lang});
 function pushP(){if(DEMO||!me)return;clearTimeout(pfT);pfT=setTimeout(()=>{const s=JSON.stringify(PK());if(s!==pfS)Promise.resolve(db.rpc('save_prefs',{p_data:PK()})).then(r=>{if(!r.error)pfS=s}).catch(()=>{})},900)}
-async function pullP(){if(DEMO||SV||!me?.id||pfU===me.id)return;try{const r=await db.from('user_prefs').select('data').eq('user_id',me.id).limit(1);if(r.error)return;pfU=me.id;const o=r.data?.[0]?.data;if(!o)return pushP();for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k];if(/^(vi|zh)$/.test(o.lang))U.lang=o.lang;pfS=JSON.stringify(PK());try{localStorage.setItem('giao-dien',JSON.stringify(UI));localStorage.setItem('lang',U.lang)}catch{}paint()}catch{}}
+async function pullP(){if(DEMO||SV||!me?.id||pfU===me.id)return;try{const r=await db.from('user_prefs').select('data').eq('user_id',me.id).limit(1);if(r.error)return;pfU=me.id;const o=r.data?.[0]?.data;if(!o)return pushP();hvMoi(o);for(const k in UI0)if(/^[a-z]+$/.test(o[k]||''))UI[k]=o[k];if(/^(vi|zh)$/.test(o.lang))U.lang=o.lang;pfS=JSON.stringify(PK());try{localStorage.setItem('giao-dien',JSON.stringify(UI));localStorage.setItem('lang',U.lang)}catch{}paint()}catch{}}
 function full(){if(DEMO||!phone()||(app()&&!document.fullscreenElement))return '';
   const on=!!document.fullscreenElement;
   if(droid&&document.fullscreenEnabled)return `<div class="st2"><div class="opt"><b>${L('Tự toàn màn hình','自动全屏')}</b><button type="button" class="sw" role="switch" data-a="ui" data-id="full:${UI.full==='bat'?'tat':'bat'}" aria-checked="${UI.full==='bat'}" aria-label="${L('Tự toàn màn hình','自动全屏')}"><i></i></button></div></div>`;
@@ -219,7 +221,7 @@ ${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id=
 ${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','青花')],['son','#c22f24',L('Đỏ son','朱红')],['ngoc','#0f7d6b',L('Ngọc','翡翠')],['tim','#7a42c2',L('Tím','紫色')]].map(([x,c,n])=>b('color',x,`<i style="--c:${c}"></i>`,n)).join('')}</div>`)}
 ${row(L('Cỡ chữ','字号'),seg('size',[['nho',L('Nhỏ','小')],['vua',L('Vừa','中')],['lon',L('To','大')]]))}${row(L('Hoa văn','青花纹样'),pick('hoavan',[['don',L('Mẫu đơn lam','青花牡丹')],['sen',L('Dây hoa sen','缠枝莲')],['canh',L('Cánh sen','莲瓣')],['song',L('Sóng nước','海水')],['bang',L('Băng mai','冰梅')],['mau',L('Mẫu đơn trắng','蓝地牡丹')],['lam',L('Sen men lam','蓝地莲花')],['may',L('Mây lành','祥云')],['nui',L('Núi và sóng','海水江崖')]]))}${row(L('Cây góc phải','角落花枝'),pick('cay',[['tu',L('Tự đổi','自动更换')],['dao',L('Hoa đào','桃花')],['mai',L('Mai vàng','黄梅')],['truc',L('Trúc','翠竹')],['dang',L('Tử đằng','紫藤')],['den',L('Đèn lồng','灯笼')]]))}${row(g,sw('kinh',g))}${row(m,sw('fx',m))}${row(au,seg('snd',[['tat',L('Tắt','关')],['vua',L('Vừa','中')],['to',L('To','大')]]))}${full()}</div>
 ${me&&!DEMO?`<p class="m">${L('Cài đặt được lưu theo tài khoản, mở máy khác vẫn giữ nguyên.','设置随账号保存，换设备也会保留。')}</p>`:''}
-<p class="m ver">${L('Phiên bản 74','版本 74')}</p>
+<p class="m ver">${L('Phiên bản 75','版本 75')}</p>
 ${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 // Cay o goc khong de len o chu: lay cho trong ben phai hoac phia tren o chu, cho nao rong hon thi dung
 function cayFit(){const m=document.querySelector('.mai'),h=$('hero');if(!m||!h)return;m.style.width='';const t=h.querySelector('.next .tz');if(!t)return;const r=t.getBoundingClientRect(),b=m.getBoundingClientRect(),W=document.documentElement.clientWidth;if(!r.width||!b.width||b.bottom<=r.top||b.left>=r.right)return;
