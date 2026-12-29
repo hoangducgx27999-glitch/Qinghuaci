@@ -613,3 +613,19 @@ main.w{margin-top:-68px}:root:not([data-live=big],[data-live=float]) main.w:has(
 @keyframes truot{from{transform:translateX(var(--x,0))}}
 @media(min-width:800px){nav{view-transition-name:none}}
 @media(prefers-reduced-motion:reduce){::view-transition-new(than){animation:none!important}}:root{--k1:color-mix(in srgb,var(--h2) 82%,#fff);--k2:color-mix(in srgb,var(--h2) 66%,#fff)}:root[data-mode=dark]{--k1:color-mix(in srgb,var(--h2) 82%,#2a3570);--k2:color-mix(in srgb,var(--h2) 66%,#2a3570)}:root[data-color=lam]{--k1:#dfe8ff;--k2:#e4ecff}:root[data-mode=dark][data-color=lam]{--k1:#1b2765;--k2:#1c2866}
+
+/* v83: laptop hien bang chung va tin nhan rieng canh nhau */
+@media(min-width:900px){.w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);gap:22px;align-items:start}.w2 .wl{max-width:none;margin:0}.w2b{position:sticky;top:92px}
+.w2h{display:flex;align-items:center;gap:9px;margin:0 6px 12px;font-size:19px;line-height:28px}.w2h svg{width:21px;height:21px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.w2h em{font-style:normal;min-width:22px;padding:0 7px;border-radius:11px;background:#cf3521;color:#fff;font-size:12.5px;font-weight:700;line-height:22px;text-align:center}
+#dlg[data-dock]{position:fixed;margin:0;max-width:none;max-height:none}#dlg[data-dock]::backdrop{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+:root[data-kinh=bat]:not([data-out]):not(#z) main .wl .dfr:has(.dmr,.dst){background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* v84: file gioi thieu hien thang noi dung, anh bia chon truoc */
+.vcv{display:grid;gap:8px}.vcv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
+.gf1{display:grid;gap:8px}.gf1+.gf1,.fr+.gf1,.gf1+.fr{margin-top:8px}.gib{display:grid;gap:10px}.gib>p{margin:0;padding:18px 0;text-align:center}
+.hab .gim{display:block;width:100%;min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:14px;overflow:hidden;cursor:zoom-in}.gim img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px}
+.gpg{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px #0a14401a}.gpg canvas{display:block;width:100%;height:100%}.gmo{min-height:44px;justify-self:center;padding:8px 18px}
+/* Thong ke theo thang, nhieu thang, nam */
+.kpk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:-2px}.kpk>select{width:auto;min-width:150px}.kpk label{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}.kpk label select{width:auto;min-width:0}@media(max-width:560px){.kpk>.seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.kpk>select{width:100%}.kpk label{flex:1 1 130px;display:grid;gap:4px}.kpk label select{width:100%}}
+.ovc.nh{grid-template-columns:repeat(var(--c),minmax(28px,1fr));overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}.ovc.nh i{width:min(24px,62%)}
+@media(min-width:800px){[data-size=nho] main.w{max-width:1244px;padding-inline:max(18px,4.44vw)}}
