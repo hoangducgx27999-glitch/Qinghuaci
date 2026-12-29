@@ -629,3 +629,16 @@ main.w{margin-top:-68px}:root:not([data-live=big],[data-live=float]) main.w:has(
 .kpk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:-2px}.kpk>select{width:auto;min-width:150px}.kpk label{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}.kpk label select{width:auto;min-width:0}@media(max-width:560px){.kpk>.seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.kpk>select{width:100%}.kpk label{flex:1 1 130px;display:grid;gap:4px}.kpk label select{width:100%}}
 .ovc.nh{grid-template-columns:repeat(var(--c),minmax(28px,1fr));overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}.ovc.nh i{width:min(24px,62%)}
 @media(min-width:800px){[data-size=nho] main.w{max-width:1244px;padding-inline:max(18px,4.44vw)}}
+
+/* v85: nut Vao lop, Phong du phong va cac o gio dung kinh nhu thanh bar */
+.sd1 .zt{animation:none}
+[data-kinh=bat] :is(#hero .act>*,main .vl,dialog .vl){border:0!important;border-radius:24px!important;padding:10px 20px!important;transition:transform .15s,filter .15s}
+[data-kinh=bat] :is(#hero .act>*,main .vl,dialog .vl):active{transform:scale(.97)}
+[data-kinh=bat] :is(#hero .act .cta,main .vl:not(.b2),dialog .vl:not(.b2)){background:radial-gradient(120% 75% at 50% -8%,#ffffff6b,transparent 62%),linear-gradient(150deg,color-mix(in srgb,var(--blue),#fff 24%),var(--blue) 56%,color-mix(in srgb,var(--blue),#000 16%))!important;color:var(--on)!important;box-shadow:inset 0 1.5px 1px #ffffff9e,inset 0 0 0 1px #ffffff2e,inset 0 -5px 9px #0b1d6e4d,0 6px 16px color-mix(in srgb,var(--blue) 32%,transparent)!important}
+[data-kinh=bat] :is(#hero .act>:not(.cta),main .vl.b2,dialog .vl.b2){background:var(--gl)!important;color:var(--ink)!important;box-shadow:var(--gs)!important}[data-kinh=bat] :is(.gz,.sd1 .zt,.zp,.g3){background:var(--gl);box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px #ffffffb8,inset 0 -4px 7px #1f3db314,0 3px 10px #14266e1f}[data-mode=dark][data-kinh=bat] :is(.gz,.sd1 .zt,.zp,.g3){box-shadow:inset 0 1.5px 1px #ffffff80,inset 0 0 0 1px #ffffff2b,inset 0 -4px 7px #00000030,0 3px 10px #00000047}
+[data-kinh=bat] .gz{padding:5px 14px}[data-kinh=bat] :is(.sd1 .zt,.zp,.g3){display:inline-block;width:max-content;padding:3px 11px;border-radius:99px;color:var(--ink)!important;opacity:1!important}[data-kinh=bat] .g3{display:table;margin:4px 0}
+[data-kinh=bat] #hero .act{gap:10px}
+/* File gioi thieu: chi noi dung, khong ten */
+.gf1{position:relative}.gfx{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;min-height:0;padding:0;border-radius:50%!important;background:#fffffff2!important;box-shadow:0 2px 10px #0a144040}[data-mode=dark] .gfx{background:#1c2766f2!important}
+.gsw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
+main .vl,dialog .vl,#hero .act a{text-decoration:none!important}[data-kinh=bat] .g3{display:inline-block;margin:2px 0 2px 8px;vertical-align:middle}
