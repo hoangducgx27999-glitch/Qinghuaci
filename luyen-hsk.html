@@ -12,9 +12,9 @@ HC.getContext=function(k,o){if(k==='2d'){if(!seen.has(this)){seen.add(this);this
 var R=window.requestAnimationFrame.bind(window),q=new Map(),old=null,id=0,on=0,last=0,fz=0,A=[];window.__raf=R;
 function menu(){var a=document.getElementById('start'),b=document.getElementById('pause');return a&&!a.classList.contains('hide')||b&&!b.classList.contains('hide')}
 var hz=[],lr=0,nv=1,kc=0,gap=16.7,mz=[],ql=[1,.8,.64],qi=0,bo=0;window.__q=1;try{var qs=JSON.parse(localStorage.getItem('duky-net2')||'0');if(qs&&Date.now()-qs[1]<2592e5){qi=qs[0]|0;window.__q=ql[qi]||1}}catch(_){}
-function net(d){if(d>250){mz=[];return}if(++bo<25)return;mz.push(d);if(mz.length<50)return;mz.sort(function(a,b){return a-b});var md=mz[25],cao=mz[40];mz=[];if(qi<2&&(md>21||cao>27)&&md>gap*nv*1.2){qi++;bo=0;window.__q=ql[qi];try{localStorage.setItem('duky-net2',JSON.stringify([qi,Date.now()]))}catch(_){}lamlai()}}
-var pl=0;function vis(i){var e=document.getElementById(i);return e&&!e.classList.contains('hide')&&e.offsetParent!==null}
-function chk(){var v=+!(menu()||vis('over')||vis('nhsPause')||vis('eatPause')||vis('wpPk'));if(v!==pl){pl=v;document.documentElement.classList.toggle('choi',!!v);window.__gsay('choi',v);sc(1);if(v)window.focus()}}setInterval(chk,250);
+function net(d){if(d>250){mz=[];return}if(++bo<25)return;mz.push(d);if(mz.length<50)return;mz.sort(function(a,b){return a-b});var md=mz[25],cao=mz[40];mz=[];if(qi<2&&(md>21||cao>27)&&md>gap*nv*1.2){qi++;bo=0;try{localStorage.setItem('duky-net2',JSON.stringify([qi,Date.now()]))}catch(_){}if(md>42){window.__q=ql[qi];lamlai()}else choN=1}}
+var choN=0,pl=0;function vis(i){var e=document.getElementById(i);return e&&!e.classList.contains('hide')&&e.offsetParent!==null}
+function chk(){var v=+!(menu()||vis('over')||vis('nhsPause')||vis('eatPause')||vis('wpPk'));if(v!==pl){pl=v;document.documentElement.classList.toggle('choi',!!v);window.__gsay('choi',v);sc(1);if(!v&&choN){choN=0;setTimeout(function(){if(!pl){window.__q=ql[qi];lamlai()}else choN=1},900)}if(v)window.focus()}}setInterval(chk,250);
 // du phong cho trinh duyet khong bao: ti le ve tu dung ve 1 trong khi khung khong doi co
 var mw=0,ma=0;setInterval(function(){if(!pl||fz)return;var c=document.querySelector('canvas');if(!c||!c.width)return;try{var a=GC.call(c,'2d').getTransform().a;if(c.width===mw&&ma!==1&&a===1)rec();mw=c.width;ma=a}catch(_){}},500);
 var run=null,rs='';function sc(end){if(!run)return;var a;try{a=run.f()}catch(_){return}var k=a.join();if(k===rs&&!end||!(a[0]>0))return;rs=k;window.__gsay('diem',{id:run.id,g:run.g,s:Math.round(a[0]),r:a[1]|0,c:a[2]|0,end:end?1:0})}
@@ -22,7 +22,7 @@ window.__run=function(g,f){sc(1);rs='';run={g:g,f:f,id:'xxxxxxxx-xxxx-4xxx-8xxx-
 function tick(t){on=0;if(fz)return;
 // do nhip man hinh (60/90/120/144 Hz) roi bo khung deu nhau, khong luc nhanh luc cham
 if(lr){var dd=t-lr;if(dd>3&&dd<40){hz.push(dd);if(hz.length>40){hz.sort(function(a,b){return a-b});nv=Math.max(1,Math.floor(16.9/hz[12]+.1));gap=hz[12];hz=[]}}}lr=t;
-if(menu()?t-last<30:nv>1&&++kc<nv){on=R(tick);return}kc=0;if(pl)net(t-last);last=t;old=q;q=new Map();old.forEach(function(f){try{f(t)}catch(e){setTimeout(function(){throw e})}});old=null;if(q.size&&!on)on=R(tick)}
+if(menu()?t-last<30:nv>1&&++kc<nv){on=R(tick);return}kc=0;if(pl)net(t-last);last=t;old=q;q=new Map();old.forEach(function(f){try{f(t);f.__e=0}catch(e){f.__e=(f.__e||0)+1;var co=0;q.forEach(function(x){if(x===f)co=1});if(!co&&f.__e<600)q.set(++id,f);if(f.__e<4)setTimeout(function(){throw e})}});old=null;if(q.size&&!on)on=R(tick)}
 window.requestAnimationFrame=function(f){q.set(++id,f);if(!on&&!fz)on=R(tick);return id};window.cancelAnimationFrame=function(i){q.delete(i);old&&old.delete(i)};
 var C=window.AudioContext||window.webkitAudioContext;if(C){var N=function(o){var c=o?new C(o):new C();A.push(c);return c};N.prototype=C.prototype;window.AudioContext=window.webkitAudioContext=N}
 var was=[];function frz(v){if(v===fz)return;fz=v;if(v){was=A.filter(function(c){return c.state==='running'});was.forEach(function(c){c.suspend()});try{speechSynthesis.cancel()}catch(_){}
@@ -95,7 +95,7 @@ html body.pf #prompt{--pq-b1:#a8703a;--pq-b2:#6a3e18;--pq-bd:#7ac05a;--pq-in:#7a
 html body.ninja #prompt{--pq-b1:#b8281e;--pq-b2:#7a0c08;--pq-bd:#f2c14e;--pq-in:#f2c14e66;--pq-c1:#5a2a18;--pq-c2:#2a1410;--pq-tx:#fff3c0;--pq-sh:#5a0a06}
 html body.flappy #prompt{--pq-b1:#7ab8f0;--pq-b2:#3a6ac8;--pq-bd:#fff6c0;--pq-in:#ffffff66;--pq-c1:#ffffff;--pq-c2:#bcd8ff;--pq-tx:#ffffff;--pq-sh:#1a3a7a}
 </style>
-<meta name="theme-color" content="#c8281e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HSK Du Ký"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"></head>
+<meta name="theme-color" content="#c8281e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HSK Du Ký"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>#over:not(.hide){animation:kqN .42s ease-out both;will-change:opacity}#over:not(.hide) .card{animation:kqT .5s cubic-bezier(.2,.85,.25,1) both;will-change:transform}@keyframes kqN{from{opacity:0}}@keyframes kqT{from{transform:translateY(26px) scale(.96)}}</style></head>
 <body>
 <style>
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -2033,14 +2033,14 @@ function gameOver(){
   m.classList.toggle('hide',!G.missed.length);
   for(const w of G.missed){const d=document.createElement('div');d.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const q=d.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>q[i].textContent=w[j]);m.appendChild(d)}
   ['hud','prompt','pauseBtn','musBtn'].forEach(i=>$(i).classList.add('hide'));$('toast').classList.remove('on');
-  setTimeout(()=>$('over').classList.remove('hide'),300);
+  setTimeout(()=>$('over').classList.remove('hide'),90);
 }
 
 /* loop */
-let last=performance.now(),lastSec=99;
+let last=performance.now(),lastSec=99,ovA=0,ovK='';
 function step(nowT){
   let dt=Math.min(.033,(nowT-last)/1000);last=nowT;
-  if(state==='over'&&lastGame!=='fruit'){const M={pf:PF,race:RC,ninja:NJ,flappy:FB}[lastGame];if(M){M.frame(0);requestAnimationFrame(step);return}}
+  if(state==='over'&&lastGame!=='fruit'){const M={pf:PF,race:RC,ninja:NJ,flappy:FB}[lastGame];if(M){ovA+=dt;const k=cv.width+'x'+cv.height+DPR;if(ovA<1.2||k!==ovK){ovK=k;M.frame(M===NJ?dt:0)}requestAnimationFrame(step);return}}
   if(state==='nhs'||state==='eat'||(state==='over'&&(lastGame==='eat'||lastGame==='nhs'))){requestAnimationFrame(step);return}
   if(FB.on||state==='flappy'){FB.frame(dt);requestAnimationFrame(step);return}
   if(NJ.on||state==='ninja'){NJ.frame(dt);requestAnimationFrame(step);return}
@@ -2249,7 +2249,7 @@ function hurt(fell,e){
   if(hearts<=0)setTimeout(PF.end,400);
 }
 PF.end=function(){
-  if(!PF.on)return;PF.on=false;state='over';dprCap=PDPR;resize();
+  if(!PF.on)return;PF.on=false;state='over';ovA=0;
   const sc=score+Math.floor(maxX),k='best_pf_'+opt.levels.slice().sort().join(''),nb=sc>(store[k]||0)&&sc>0;if(nb){store[k]=sc;save()}
   nb?sfx.best():sfx.over();
   if(curQ&&!curQ.solved&&!missed.find(m=>m[1]===curQ.target[1]))missed.push(curQ.target);
@@ -2258,7 +2258,7 @@ PF.end=function(){
   const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=missed.length?'Từ cần ôn lại ('+missed.length+')':'Không sai từ nào, tuyệt vời!';m.classList.toggle('hide',!missed.length);
   for(const w of missed){const d=document.createElement('div');d.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const q=d.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>q[i].textContent=w[j]);m.appendChild(d)}
   ['hud','prompt','pauseBtn','musBtn','pad'].forEach(i=>$(i).classList.add('hide'));$('toast').classList.remove('on');document.body.classList.remove('pf');
-  setTimeout(()=>$('over').classList.remove('hide'),300);
+  setTimeout(()=>$('over').classList.remove('hide'),90);
 };
 /* ---- drawing ---- */
 const sx2=wx=>(wx-camX)*T, sy2=wy=>wy*T+offY;
@@ -2722,7 +2722,7 @@ RC.end=function(){
   const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=missed.length?'Từ cần ôn lại ('+missed.length+')':'Không sai từ nào, tuyệt vời!';m.classList.toggle('hide',!missed.length);
   for(const w of missed){const dv=document.createElement('div');dv.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const q=dv.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>q[i].textContent=w[j]);m.appendChild(dv)}
   ['hud','prompt','pauseBtn','musBtn','pad2','lanes'].forEach(i=>$(i).classList.add('hide'));$('toast').classList.remove('on');document.body.classList.remove('pf','race');
-  setTimeout(()=>$('over').classList.remove('hide'),300);
+  setTimeout(()=>$('over').classList.remove('hide'),90);
 };
 /* ---------- drawing ---------- */
 function drawSky(){
@@ -4217,9 +4217,9 @@ function draw(){
 }
 
 let njSnapC=null,njFade=0;function njSnap(){try{const cv0=cx.canvas;if(!njSnapC)njSnapC=document.createElement('canvas');njSnapC.width=cv0.width;njSnapC.height=cv0.height;njSnapC.getContext('2d').drawImage(cv0,0,0);njFade=1}catch(_){njFade=0}}window.__njSnap=njSnap;
-NJ.frame=function(dt){if(NJ.on&&!NJ.paused){if(pts.length>150)pts.splice(0,pts.length-150);hitstop=0;if(window.__njHold&&WPN[opt.wpn]&&WPN[opt.wpn].kind==='gun')fire();let d=dt;while(d>0&&NJ.on){const s=Math.min(d,1/60);update(s);d-=s}}if(bgN)draw();if(njFade>0&&njSnapC){const k=njFade,e2=k*k*(3-2*k);cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=e2;cx.drawImage(njSnapC,0,0);cx.restore();njFade=Math.max(0,njFade-dt/1.4)}};
+NJ.frame=function(dt){if(!NJ.on){if(NJ.fin>0){const k=NJ.fin/.8;NJ.fin-=dt;if(k>0)try{update(dt*.4*k)}catch(_){NJ.fin=0}}}else if(hp<=0)dt*=.4;if(NJ.on&&!NJ.paused){if(pts.length>150)pts.splice(0,pts.length-150);hitstop=0;if(window.__njHold&&WPN[opt.wpn]&&WPN[opt.wpn].kind==='gun')fire();let d=dt;while(d>0&&NJ.on){const s=Math.min(d,1/60);update(s);d-=s}}if(bgN)draw();if(njFade>0&&njSnapC){const k=njFade,e2=k*k*(3-2*k);cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=e2;cx.drawImage(njSnapC,0,0);cx.restore();njFade=Math.max(0,njFade-dt/1.4)}};
 NJ.end=function(){
-  if(!NJ.on)return;NJ.on=false;state='over';dprCap=PDPR;resize();
+  if(!NJ.on)return;NJ.on=false;state='over';NJ.fin=.8;ovA=0;
   const k='best_ninja_'+opt.levels.slice().sort().join(''),nb=score>(store[k]||0)&&score>0;if(nb){store[k]=score;save()}
   nb?sfx.best():sfx.over();
   if(wv&&!wv.done&&!missed.find(m=>m[1]===wv.t[1]))missed.push(wv.t);
@@ -4227,8 +4227,8 @@ NJ.end=function(){
   $('oAcc').textContent=(total?Math.round(right/total*100):0)+'%';$('oCombo').textContent=maxCombo;
   const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=missed.length?'Từ cần ôn lại ('+missed.length+')':'Không sai từ nào, tuyệt vời!';m.classList.toggle('hide',!missed.length);
   for(const w of missed){const dv=document.createElement('div');dv.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const qq=dv.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>qq[i].textContent=w[j]);m.appendChild(dv)}
-  ['hud','prompt','pauseBtn','musBtn','pad3','skills'].forEach(i=>$(i).classList.add('hide'));$('bU3').classList.add('hide');$('toast').classList.remove('on');document.body.classList.remove('pf','ninja');
-  setTimeout(()=>$('over').classList.remove('hide'),300);
+  ['hud','prompt','pauseBtn','musBtn','pad3','skills'].forEach(i=>$(i).classList.add('hide'));$('toast').classList.remove('on');document.body.classList.remove('pf','ninja');
+  setTimeout(()=>$('over').classList.remove('hide'),90);
 };
 /* input */
 {const zone=$('joy'),base=$('joyB'),knob=$('joyK');let pid=null,ox=0,oy=0,up=false,home=null;
@@ -4487,7 +4487,7 @@ function draw(){
 }
 FB.frame=function(dt){if(FB.on&&!FB.paused){let d=dt;while(d>0&&FB.on){const s=Math.min(d,1/60);update(s);d-=s}}if(bgF)draw()};
 FB.end=function(){{const b=document.getElementById('fbAtk');if(b)b.style.display='none'}
-  if(!FB.on)return;FB.on=false;state='over';dprCap=PDPR;resize();
+  if(!FB.on)return;FB.on=false;state='over';ovA=0;
   const k='best_flappy_'+opt.levels.slice().sort().join(''),nb=score>(store[k]||0)&&score>0;if(nb){store[k]=score;save()}
   nb?sfx.best():sfx.over();
   if(cur&&!cur.done&&!missed.find(m=>m[1]===cur.t[1]))missed.push(cur.t);
@@ -4496,7 +4496,7 @@ FB.end=function(){{const b=document.getElementById('fbAtk');if(b)b.style.display
   const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=missed.length?'Từ cần ôn lại ('+missed.length+')':'Không sai từ nào, tuyệt vời!';m.classList.toggle('hide',!missed.length);
   for(const w of missed){const dv=document.createElement('div');dv.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const qq=dv.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>qq[i].textContent=w[j]);m.appendChild(dv)}
   ['hud','prompt','pauseBtn','musBtn'].forEach(i=>$(i).classList.add('hide'));document.body.classList.remove('pf','flappy');
-  setTimeout(()=>$('over').classList.remove('hide'),300);
+  setTimeout(()=>$('over').classList.remove('hide'),90);
 };
 cv.addEventListener('pointerdown',e=>{if(FB.on){e.preventDefault();window.__fbHold=1;flap()}});addEventListener('pointerup',()=>{window.__fbHold=0});addEventListener('pointercancel',()=>{window.__fbHold=0});addEventListener('blur',()=>{window.__fbHold=0});addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W')window.__fbHold=0});
 addEventListener('keydown',e=>{if(!FB.on||e.repeat)return;if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W'){e.preventDefault();window.__fbHold=1;flap()}else if('jJxXfF'.includes(e.key)||e.key==='Enter'){e.preventDefault();fbShoot()}});
@@ -5072,7 +5072,7 @@ const EAT=(()=>{
     $('oTitle').textContent=nb?'Kỷ lục mới!':'Bát Giới no căng rồi!';$('oScore').textContent=S.score;$('oBest').textContent=store[k]||0;$('oAcc').textContent=(S.total?Math.round(S.right/S.total*100):0)+'%';$('oCombo').textContent=S.maxCombo;
     const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=S.missed.length?'Từ cần ôn lại ('+S.missed.length+')':'Không sót từ nào, tuyệt vời!';m.classList.toggle('hide',!S.missed.length);
     for(const w of S.missed){const d=document.createElement('div');d.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const q=d.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>q[i].textContent=(w.src&&j===3?w[3]:w[j])||'');m.appendChild(d)}
-    setTimeout(()=>$('over').classList.remove('hide'),400)}
+    setTimeout(()=>$('over').classList.remove('hide'),90)}
   function hurt(msg){S.txt.push({x:EW/2,y:EH*.55,s:msg,c:'#ffb3a8',t:0});if(!opt.inf)S.hearts--;if(S.hearts<=0)setTimeout(over,700)}
   function eat(it){it.st='eaten';it.t=0;const ok=it.w===S.t;S.mouth=1;S.chew=.6;
     if(ok){S.right++;S.combo++;window.CHAL&&CHAL();S.maxCombo=Math.max(S.maxCombo,S.combo);const pts=DP(it.w,100*Math.min(5,1+Math.floor(S.combo/3)));S.score+=pts;S.happy=1;S.belly=Math.max(1,S.belly-.08);
@@ -5405,7 +5405,7 @@ const NHS=(()=>{
     $('oTitle').textContent=nb?'Kỷ lục mới!':'Núi đè Đại Thánh rồi!';$('oScore').textContent=S.score;$('oBest').textContent=store[k]||0;$('oAcc').textContent=(S.total?Math.round(S.right/S.total*100):0)+'%';$('oCombo').textContent=S.maxCombo;
     const m=$('oMiss');m.innerHTML='';$('oMissL').textContent=S.missed.length?'Từ cần ôn lại ('+S.missed.length+')':'Không sót từ nào, tuyệt vời!';m.classList.toggle('hide',!S.missed.length);
     for(const w of S.missed){const d=document.createElement('div');d.innerHTML='<span class="h"></span><span class="py"></span><div class="t"></div><div class="s"></div><div class="t"></div>';const q=d.querySelectorAll('span,div');[1,2,3,4,5].forEach((j,i)=>q[i].textContent=w[j]||'');m.appendChild(d)}
-    setTimeout(()=>$('over').classList.remove('hide'),500)}
+    setTimeout(()=>$('over').classList.remove('hide'),90)}
   cv2.addEventListener('pointerdown',e=>{audio&&audio();const r=cv2.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)});
   $('nhsPB').onclick=()=>{if(!on)return;paused=true;sfx.tick();$('nhsPause').classList.remove('hide')};
   $('nhsGo').onclick=()=>{paused=false;last=performance.now();$('nhsPause').classList.add('hide')};
