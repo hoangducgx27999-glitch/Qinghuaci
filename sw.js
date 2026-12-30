@@ -1,5 +1,5 @@
 // Luu san vo web tren may de mo lai la hien ngay. Khong bao gio luu du lieu tai khoan hay video.
-const K='web-1',HOME=new URL('./',self.location).pathname;
+const K='web-3',HOME=new URL('./',self.location).pathname;
 const sach=async r=>r.redirected?new Response(await r.blob(),{status:r.status,headers:r.headers}):r;
 const dung=(r,u)=>r&&r.ok&&(/\.html|\/$/.test(u.pathname)||!/text\/html/.test(r.headers.get('content-type')||'')||!/\.\w+$/.test(u.pathname));
 async function cat(c,u,r){await c.put(u.href,await sach(r));
