@@ -1,3 +1,4 @@
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url("bevn-400.woff2") format("woff2")}@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url("bevn-600.woff2") format("woff2")}@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url("bevn-700.woff2") format("woff2")}@font-face{font-family:"Ma Shan Zheng";font-weight:400;font-display:swap;src:url("thuphap.woff2") format("woff2")}
 :root{color-scheme:only light;--bg:#fff;--ink:#121b47;--blue:#1f3db3;--on:#fff;--field:#1b37a6;--soft:#e8edff;--line:#c9d4fb;--mute:#525c8c;--seal:#cf3521}:root[data-mode=dark]{--bg:#0a0f2e;--ink:#eef1ff;--blue:#a9b9ff;--on:#0a0f2e;--field:#152371;--soft:#18215a;--line:#37448f;--mute:#b3bce6;--seal:#ff8b76}
 :root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}

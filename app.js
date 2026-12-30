@@ -1,4 +1,4 @@
-const GV='2d617bc4';
+const GV='d5cd5b90';
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let Z=0,HRS=Array.from({length:14},(_,i)=>i+8);const HR0=HRS,zo=()=>`+0${7+Z}:00`,TZ='Asia/Ho_Chi_Minh',C=window.CONFIG||{};
@@ -235,7 +235,7 @@ ${me?`<div class="ten"><label>${L('Tên hiển thị','显示名称')}<input id=
 ${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','青花')],['son','#c22f24',L('Đỏ son','朱红')],['ngoc','#0f7d6b',L('Ngọc','翡翠')],['tim','#7a42c2',L('Tím','紫色')]].map(([x,c,n])=>b('color',x,`<i style="--c:${c}"></i>`,n)).join('')}</div>`)}
 ${row(L('Cỡ chữ','字号'),seg('size',[['nho',L('Nhỏ','小')],['vua',L('Vừa','中')],['lon',L('To','大')]]))}${row(L('Quốc gia','国家/地区'),pick('nuoc',[['tu',L('Tự động: ','自动：')+NU[UI.nuoc==='tu'?nuoc():mayN()||(NU[ipN]?ipN:'vn')][U.lang==='zh'?1:0]],...Object.entries(NU).map(([k,x])=>[k,L(x[0],x[1])])]))}${row(Z?L('Kèm giờ Việt Nam','同时显示越南时间'):L('Kèm giờ Trung Quốc','同时显示北京时间'),sw('haigio',L('Kèm giờ nước kia','同时显示另一地时间')))}${row(m,sw('fx',m))}${row(au,seg('snd',[['tat',L('Tắt','关')],['vua',L('Vừa','中')],['to',L('To','大')]]))}${full()}</div>
 ${me&&!DEMO?`<p class="m">${L('Cài đặt được lưu theo tài khoản, mở máy khác vẫn giữ nguyên.','设置随账号保存，换设备也会保留。')}</p>`:''}
-<p class="m ver">${L('Phiên bản 103','版本 103')}</p>
+<p class="m ver">${L('Phiên bản 104','版本 104')}</p>
 ${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 // Cay o goc khong de len o chu: lay cho trong ben phai hoac phia tren o chu, cho nao rong hon thi dung
 function cayFit(){const m=document.querySelector('.mai'),h=$('hero');if(!m||!h)return;m.style.width='';const t=h.querySelector('.next .tz');if(!t)return;const r=t.getBoundingClientRect(),b=m.getBoundingClientRect(),W=document.documentElement.clientWidth;if(!r.width||!b.width||b.bottom<=r.top||b.left>=r.right)return;
