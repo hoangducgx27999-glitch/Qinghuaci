@@ -774,3 +774,8 @@ main,nav,header,.lw,#svb{view-transition-name:none!important}
 :root[data-mode=dark][data-mode][data-mode] dialog::backdrop{background:#000000a6}
 /* v114 */
 dialog .luu.luu{width:100%;min-height:44px;margin-top:4px}
+
+/* v120 */
+dialog .cn.cn{display:block;width:100%;min-height:44px;margin:0 0 10px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+dialog .cn.cn:disabled{opacity:.6}
+#ban-moi{position:fixed;z-index:9999;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:46px;padding:0 22px;border:2px solid #fff;border-radius:999px;background:#c22f24;color:#fff;font:700 16px/1.2 inherit;font-family:inherit;box-shadow:0 8px 26px #0006;white-space:nowrap;cursor:pointer}

@@ -20,10 +20,13 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
 self.addEventListener('fetch',e=>{
   const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==self.location.origin||q.headers.has('range'))return;
   if(q.mode==='navigate'&&u.pathname===HOME){
-    e.respondWith((async()=>{const c=await caches.open(K),h=await c.match(HOME);if(!h)return fetch(q);
+    e.respondWith((async()=>{const c=await caches.open(K),h=await c.match(HOME);if(!h){e.waitUntil(moi(c,null).catch(()=>{}));return fetch(q)}
       const t=await h.clone().text();e.waitUntil(moi(c,t).catch(()=>{}));return h})());return}
   const phong=u.pathname.endsWith('.woff2');if(!phong&&!/^\?v=\w+$/.test(u.search))return;
   e.respondWith((async()=>{const c=await caches.open(K),h=await c.match(u.href),cfg=u.pathname.endsWith('/config.js');
     const lay=async()=>{const r=await fetch(q);if(r.type!=='opaqueredirect'&&dung(r,u))await cat(c,u,r.clone());return r};
     if(h){if(cfg)e.waitUntil(fetch(u.href,{cache:'no-cache'}).then(r=>dung(r,u)?c.put(u.href,r):0).catch(()=>{}));return h}
     return lay()})())});
+
+// Trang mo lau thi thinh thoang hoi xem co ban moi khong
+self.addEventListener('message',e=>{if(e.data==='xem')e.waitUntil((async()=>{const c=await caches.open(K),h=await c.match(HOME);await moi(c,h?await h.text():null)})().catch(()=>{}))});
