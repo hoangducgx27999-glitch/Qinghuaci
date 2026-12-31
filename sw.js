@@ -30,3 +30,13 @@ self.addEventListener('fetch',e=>{
 
 // Trang mo lau thi thinh thoang hoi xem co ban moi khong
 self.addEventListener('message',e=>{if(e.data==='xem')e.waitUntil((async()=>{const c=await caches.open(K),h=await c.match(HOME);await moi(c,h?await h.text():null)})().catch(()=>{}))});
+
+// ===== Thong bao day ve may =====
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}e.waitUntil((async()=>{
+  // dang mo web ngay truoc mat thi web tu bao, khong hien them (tru luc gui thu)
+  if(!d.f){const w=await self.clients.matchAll({type:'window',includeUncontrolled:true});if(w.some(c=>c.visibilityState==='visible'&&c.focused))return}
+  await self.registration.showNotification(String(d.t||'Đặt lịch học').slice(0,100),{body:String(d.b||'').slice(0,240),icon:'icon-192.png?v=32',badge:'thong-bao.png',tag:d.g||undefined,renotify:!!d.g,vibrate:[120,60,120],data:{u:String(d.u||'')}})})())});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=/^[\w:-]{1,60}$/.test(e.notification.data?.u||'')?e.notification.data.u:'home';e.waitUntil((async()=>{
+  const w=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>new URL(c.url).pathname===HOME);
+  if(w.length){const c=w.find(x=>x.focused)||w[0];c.postMessage({mo:u});try{await c.focus();return}catch(_){}}
+  await self.clients.openWindow(HOME+'#mo='+u)})())});

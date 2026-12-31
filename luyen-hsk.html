@@ -27,12 +27,12 @@ window.requestAnimationFrame=function(f){q.set(++id,f);if(!on&&!fz)on=R(tick);re
 var C=window.AudioContext||window.webkitAudioContext;if(C){var N=function(o){var c=o?new C(o):new C();A.push(c);return c};N.prototype=C.prototype;window.AudioContext=window.webkitAudioContext=N}
 var was=[];function frz(v){if(v===fz)return;fz=v;if(v){was=A.filter(function(c){return c.state==='running'});was.forEach(function(c){c.suspend()});try{speechSynthesis.cancel()}catch(_){}
   ['pauseBtn','nhsPB','eatPB'].forEach(function(i){var p=document.getElementById(i);if(p&&p.offsetParent!==null)try{p.onclick()}catch(_){}})}else{was.forEach(function(c){c.resume()});last=0;if(q.size&&!on)on=R(tick)}}
-var L=window.__KH={g:[],l:[],c:[],w:[]},say=function(k,v){if(parent!==window)parent.postMessage({gm:k,v:v},'*')};window.__gsay=say;window.LKW=function(k){return L.w.indexOf(k)>=0};window.LKC=function(k,g){var x=L.cg&&L.cg[g||window.__gNow||''];return L.c.indexOf(k)>=0||Array.isArray(x)&&x.indexOf(k)>=0};window.KMAN=function(g){var n=L.m?+L.m[g]:0;return n>0?n:Infinity};
+var L=window.__KH={g:[],l:[],le:[],c:[],w:[]},say=function(k,v){if(parent!==window)parent.postMessage({gm:k,v:v},'*')};window.__gsay=say;window.LKW=function(k){return L.w.indexOf(k)>=0};window.LKC=function(k,g){var x=L.cg&&L.cg[g||window.__gNow||''];return L.c.indexOf(k)>=0||Array.isArray(x)&&x.indexOf(k)>=0};window.KMAN=function(g){var n=L.m?+L.m[g]:0;return n>0?n:Infinity};
 addEventListener('message',function(e){if(e.source!==parent||!e.data)return;var k=e.data.gm,v=e.data.v;if(k==='fz')frz(v?1:0);if(k==='xoay')document.documentElement.classList.toggle('xoay',!!v);
   if(k==='chua'&&window.CU&&CU.ban)CU.ban(v);if(k==='chat'&&window.CU&&CU.chat)CU.chat(v);
   if(k==='key'){var kt=document.body;kt.dispatchEvent(new KeyboardEvent(v.t,{key:v.k,code:v.c,repeat:v.r,bubbles:true,cancelable:true}))}
   if(k==='lang'){if(window.setUiLang){setUiLang(v);window.__setUiLangOpt&&__setUiLangOpt(v)}}
-  if(k==='lock'){['g','l','c','w'].forEach(function(x){L[x]=Array.isArray(v&&v[x])?v[x].map(String):[]});['cg','m'].forEach(function(x){L[x]=v&&v[x]&&typeof v[x]==='object'&&!Array.isArray(v[x])?v[x]:{}});window.__khGo&&__khGo()}});
+  if(k==='lock'){['g','l','le','c','w'].forEach(function(x){L[x]=Array.isArray(v&&v[x])?v[x].map(String):[]});['cg','m'].forEach(function(x){L[x]=v&&v[x]&&typeof v[x]==='object'&&!Array.isArray(v[x])?v[x]:{}});window.__khGo&&__khGo()}});
 // dang choi: lan chuot khong keo trang web di, bam nut xong phim khong bi dinh vao nut
 addEventListener('wheel',function(e){if(pl)e.preventDefault()},{passive:false});addEventListener('pointerdown',function(){window.focus()},true);
 addEventListener('click',function(){setTimeout(function(){var a=document.activeElement;chk();if(pl&&a&&a.tagName==='BUTTON')a.blur()},0)});
