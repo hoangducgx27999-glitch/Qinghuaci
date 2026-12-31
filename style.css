@@ -962,3 +962,34 @@ main section.gcd::before{opacity:0}
 
 /* hai hoa van: chon trong Cai dat */
 html:not([data-hv=hoi]) .hvh,[data-hv=hoi] .hvl{display:none}
+
+/* v142: quan ly cap duoi */
+.qlb .act button svg{width:18px;height:18px}.qlb .act button{display:inline-flex;align-items:center;gap:6px}@media(max-width:520px){.qlb .row{gap:10px}.qlb .row .act{flex:1 1 100%;padding-left:54px}.qlb .row .act button{flex:1;justify-content:center}}
+.qlb .act button svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.qlb .row.row{display:flex!important;flex-wrap:wrap!important}.qlb .row>div:nth-child(2){flex:1 1 150px!important;min-width:0}.qlb .act button{white-space:nowrap}
+@media(max-width:520px){.qlb .row>div:nth-child(2){flex:1 1 calc(100% - 60px)!important}.qlb .row.row>.act{flex:0 0 100%!important;box-sizing:border-box;padding-left:54px;display:flex;gap:8px}}
+/* v144: nut nhan tin canh ten hoc vien */
+main .row .dmi{color:var(--blue)}/* v147: thanh game gon: 1 nut doi sang game kia, nam tren nut Mo, cung be ngang */html:root body :is(main#app#app#app,#live#live#live) .gng{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:0;min-width:0;height:30px;margin:0;padding:0 11px;border:0;border-radius:99px;background:#ffffffd9;color:#17348f;box-shadow:none;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;flex:none}html[data-mode=dark]:root body :is(main#app#app#app,#live#live#live) .gng{background:#ffffff26;color:#e6eeff}
+.gng svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html:root body main#app#app#app .gcd.gcd .gng{position:absolute;z-index:3;right:14px;top:14px;width:112px;padding:0 6px}html:root body main#app#app#app .gcd.gcd .gng::after{content:"";position:absolute;inset:-9px -6px -3px}
+html:root body main#app#app#app .gcd.gcd .cgm{width:112px;height:36px;min-height:0;padding:0 8px 0 4px;font-size:15px}#app#app#app .gcd.gcd .cgm svg{width:17px;height:17px}
+html:root body main#app#app#app .gcd.gcd .gmk{width:34px;height:34px;min-height:0;min-width:0}#app#app#app .gcd.gcd .gmk svg{width:18px;height:18px}html:root body #live#live#live .lh .gng{background:#1d3fae1f;height:28px;font-size:12.5px;padding:0 9px}html[data-mode=dark]:root body #live#live#live .lh .gng{background:#ffffff26}
+@media(max-width:799px){html:root body main#app#app#app .gcd.gcd :is(.gng,.cgm){width:98px;right:calc(var(--mp) + 6px)}html:root body main#app#app#app .gcd.gcd .gng{top:14px;height:28px;font-size:12.5px;gap:4px}html:root body main#app#app#app .gcd.gcd .cgm{top:50px;bottom:auto;height:34px}html:root body main#app#app#app .gcd.gcd .gmk{top:50px;right:calc(var(--mp) + 110px)}
+#app#app#app .gcd.gcd>div{min-width:0;flex:1}#app#app#app .gcd.gcd b{font-size:16px;max-width:calc(100% - 106px);overflow:hidden;text-overflow:ellipsis;display:block}#app#app#app .gcd.gcd b em{font-size:11px;padding:1px 6px;margin-left:5px}}
+@media(max-width:799px){html:root body main#app#app#app .gcd.gcd :is(.gng,.cgm){width:108px}html:root body main#app#app#app .gcd.gcd .gmk{right:calc(var(--mp) + 120px)}#app#app#app .gcd.gcd b{max-width:calc(100% - 114px)}}
+@media(max-width:420px){#live .lh .ltag{display:none}}
+/* nut doi game: cung kieu bong noi voi nut Mo, xanh cho Tieng Anh, do cho Tieng Trung */
+html:root body :is(main#app#app#app,#live#live#live) .gng.gng{justify-content:flex-start;gap:6px;padding:0 10px 0 4px;color:#fff;border-radius:22px;background:radial-gradient(120% 75% at 50% -8%,#ffffff8c,transparent 62%),linear-gradient(150deg,#5aa9ff,#2b6bf0 55%,#1c46c4);box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -5px 9px #0a1f7a4d,0 4px 12px #2b6bf04d;text-shadow:0 1px 1px #0a1f7a80}
+html:root body :is(main#app#app#app,#live#live#live) .gng.gng.zh{background:radial-gradient(120% 75% at 50% -8%,#ffffff8c,transparent 62%),linear-gradient(150deg,#ff7d6b,#e23b30 55%,#b51f1d);box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -5px 9px #7a0a0a4d,0 4px 12px #e23b304d;text-shadow:0 1px 1px #7a0a0a80}
+.gng.gng i{position:static;display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#fff;color:#1c46c4;font:800 11.5px/1 inherit;font-family:inherit;font-style:normal;text-shadow:none;box-shadow:0 1px 3px #0003}.gng.zh.zh i{color:#c4231f;font-size:13px}
+.gng.gng span{flex:1;text-align:center}
+@media(hover:hover){.gng.gng:hover{filter:brightness(1.08)}}.gng.gng:active{scale:.96}
+html:root body main#app#app#app .gcd.gcd .gng.gng{height:32px;width:116px}html:root body main#app#app#app .gcd.gcd .cgm.cgm{width:116px}
+@media(max-width:799px){html:root body main#app#app#app .gcd.gcd :is(.gng.gng,.cgm.cgm){width:112px}html:root body main#app#app#app .gcd.gcd .gng.gng{height:31px;top:12px;padding-right:8px}html:root body main#app#app#app .gcd.gcd .gmk{right:calc(var(--mp) + 124px)}#app#app#app .gcd.gcd.gcd b{max-width:calc(100% - 118px)}}
+html:root body #live#live#live .lh .gng.gng{height:29px}
+/* v149: hai nut ngan hon, doi mau cho nhau: doi game mau cam, Mo mau xanh */
+html:root body :is(main#app#app#app,#live#live#live) .gng.gng.gng{gap:4px;padding:0 8px 0 3px;font-size:12px;color:#3b1c00;text-shadow:none;background:radial-gradient(120% 75% at 50% -8%,#ffffffa8,transparent 62%),linear-gradient(150deg,#ffd35c,#ffa928 55%,#f58a1a);box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -5px 9px #a8480040,0 4px 12px #f58a1a4d}
+.gng.gng.gng i{width:20px;height:20px;font-size:10.5px;color:#c4570a}.gng.gng.zh.zh i{color:#c4231f;font-size:12px}
+html:root body main#app#app#app .gcd.gcd .cgm.cgm.cgm{color:#fff!important;background:radial-gradient(120% 75% at 50% -8%,#ffffff8c,transparent 62%),linear-gradient(150deg,#5aa9ff,#2b6bf0 55%,#1c46c4)!important;box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -5px 9px #0a1f7a4d,0 4px 12px #2b6bf04d!important;text-shadow:0 1px 1px #0a1f7a80;font-size:14px}
+html:root body main#app#app#app .gcd.gcd :is(.gng.gng.gng,.cgm.cgm.cgm){width:98px;height:30px;padding-block:0}html:root body main#app#app#app .gcd.gcd .cgm.cgm.cgm{height:32px}
+@media(max-width:799px){html:root body main#app#app#app .gcd.gcd .gng.gng.gng{padding-right:7px;top:14px}html:root body main#app#app#app .gcd.gcd .gmk.gmk{right:calc(var(--mp) + 110px);top:49px}#app#app#app .gcd.gcd.gcd.gcd b{max-width:calc(100% - 104px)}}
+html:root body main#app#app#app .gcd.gcd .gng.gng.gng.zh{font-size:11.3px;letter-spacing:-.25px;gap:2px;padding-right:6px}
