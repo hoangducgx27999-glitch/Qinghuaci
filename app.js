@@ -1,4 +1,4 @@
-const GV='af7a4237',GVA='bbc164b4';
+const GV='8542da3f',GVA='3a674237';
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let Z=0,HRS=Array.from({length:14},(_,i)=>i+8);const HR0=HRS,zo=()=>`+0${7+Z}:00`,TZ='Asia/Ho_Chi_Minh',C=window.CONFIG||{};
@@ -253,7 +253,7 @@ ${row(L('Màu','主题色'),`<div class="cl">${[['lam','#1f3db3',L('Men lam','�
 ${row(L('Hoa văn','纹样'),seg('hoala',[['la',L('Hoa lá','花叶')],['hoi',L('Hồi văn','回纹')]]))}${row(L('Cỡ chữ','字号'),seg('size',[['nho',L('Nhỏ','小')],['vua',L('Vừa','中')],['lon',L('To','大')]]))}${row(L('Quốc gia','国家/地区'),pick('nuoc',[['tu',L('Tự động: ','自动：')+NU[UI.nuoc==='tu'?nuoc():mayN()||(NU[ipN]?ipN:'vn')][U.lang==='zh'?1:0]],...Object.entries(NU).map(([k,x])=>[k,L(x[0],x[1])])]))}${row(Z?L('Kèm giờ Việt Nam','同时显示越南时间'):L('Kèm giờ Trung Quốc','同时显示北京时间'),sw('haigio',L('Kèm giờ nước kia','同时显示另一地时间')))}${row(m,sw('fx',m))}${row(au,seg('snd',[['tat',L('Tắt','关')],['vua',L('Vừa','中')],['to',L('To','大')]]))}${full()}</div>
 <button type="button" class="go luu" data-a="luu">${L('Lưu cài đặt','保存设置')}</button>
 ${me&&!DEMO?`<p class="m">${L('Cài đặt được lưu theo tài khoản, mở máy khác vẫn giữ nguyên.','设置随账号保存，换设备也会保留。')}</p>`:''}
-<p class="m ver">${L('Phiên bản 214','版本 214')}</p>
+<p class="m ver">${L('Phiên bản 219','版本 219')}</p>
 ${DEMO?'':`<button type="button" class="cn" data-cn>${L('Cập nhật bản mới nhất','更新到最新版本')}</button>`}
 ${me&&!DEMO?`<div class="lk">${tb2('pass',L('Đổi mật khẩu','修改密码'))}${tb2('out',L('Đăng xuất','退出'))}</div>`:''}</form>`}
 // Cay o goc khong de len o chu: lay cho trong ben phai hoac phia tren o chu, cho nao rong hon thi dung
@@ -1185,12 +1185,12 @@ const GM='luyen-hsk',gmOn=()=>LV.u===GM,dE=document.documentElement,gfs=()=>'gfs
 let gNg='zh';try{if(localStorage.getItem('duky-ng')==='en')gNg='en'}catch{}
 const gsay=(k,v)=>$('live').querySelector('iframe')?.contentWindow?.postMessage({gm:k,v},'*');
 // Khoa man / nhan vat / binh khi: quan ly dat, luu o settings.game_lock; ban 159: khoa voi tat ca moi nguoi, ke ca quan ly
-const GK=[['g','Màn chơi','玩法',[['ninja','Hàng Yêu','降妖'],['nhs','Ngũ Hành Sơn','五行山'],['theo','Theo Đuôi','跟踪妖怪'],['chua','Đi Chùa','寺院听经'],['trao','Đêm Tráo Chữ','夜半换字'],['pf','Hoa Quả Sơn','花果山'],['flappy','Cân Đẩu Vân','筋斗云'],['eat','Ăn hàng','吃货八戒']]],['l','Từ vựng game Tiếng Trung','中文游戏词汇',[1,2,3,4].map(i=>[''+i,'HSK '+i,'HSK '+i])],
+const GK=[['g','Màn chơi','玩法',[['ninja','Hàng Yêu','降妖'],['nhs','Ngũ Hành Sơn','五行山'],['theo','Theo Đuôi','跟踪妖怪'],['chua','Đi Chùa','寺院听经'],['trao','Đêm Tráo Chữ','夜半换字'],['xuan','Xử Án','升堂审案'],['pf','Hoa Quả Sơn','花果山'],['flappy','Cân Đẩu Vân','筋斗云'],['eat','Ăn hàng','吃货八戒']]],['l','Từ vựng game Tiếng Trung','中文游戏词汇',[1,2,3,4].map(i=>[''+i,'HSK '+i,'HSK '+i])],
  ['c','Nhân vật','角色',[['wukong','Ngộ Không','悟空'],['bajie','Bát Giới','八戒'],['sha','Sa Tăng','沙僧'],['tang','Đường Tăng','唐僧'],['nezha','Na Tra','哪吒'],['erlang','Nhị Lang Thần','二郎神'],['rulai','Như Lai','如来佛祖'],['guanyin','Quan Âm','观音菩萨'],['laojun','Thái Thượng Lão Quân','太上老君'],['taibai','Thái Bạch Kim Tinh','太白金星'],['ninja','Ninja','忍者'],['panda','Gấu Trúc','熊猫大侠'],['santa','Ông Già Noel','圣诞老人']]],
  ['w','Binh khí','兵器',[['ruyi','Gậy Như Ý','金箍棒'],['rake','Đinh Ba','钉耙'],['spade','Bảo Trượng','宝杖'],['khak','Tích Trượng','锡杖'],['spear','Hỏa Tiêm Thương','火尖枪'],['trident','Đao Ba Mũi','三尖刀'],['sword','Bảo Kiếm','宝剑'],['ring','Càn Khôn Quyển','乾坤圈'],['palm','Thần Chưởng','神掌'],['vase','Tịnh Bình','净瓶'],['fan','Quạt Ba Tiêu','芭蕉扇'],['bamboo','Gậy Trúc','竹棒'],['gun','Súng Máy','机关炮'],['gift','Bao Quà','礼物袋'],['gourd','Hồ Lô','葫芦']]],
  ['le','Từ vựng game Tiếng Anh','英语游戏词汇',[['1','A1','A1'],['2','A2','A2'],['3','B1','B1'],['4','B2','B2'],['5','C1','C1'],['7','5000 từ mới','5000 新词']]]];
 // so man de quan ly chon; Ngu Hanh Son, Hoa Qua Son, Can Dau Van choi mai khong het nen chon toi man 10; An hang khong chia man
-const GMAN={ninja:12,nhs:10,theo:9,chua:9,trao:9,pf:10,flappy:10,eat:0},GVH=['nhs','pf','flappy','ninja'];
+const GMAN={ninja:12,nhs:10,theo:9,chua:9,trao:9,xuan:9,pf:10,flappy:10,eat:0},GVH=['nhs','pf','flappy','ninja'];
 const gAdm=()=>me?.role==='admin'&&!SV,gKho=()=>{try{return JSON.parse(localStorage.getItem('khoa-game'))||{}}catch{return{}}},gLk=()=>{const o=D?.c?.game_lock||(me?{}:gKho());const r=Object.fromEntries(GK.map(([k])=>[k,Array.isArray(o[k])?o[k]:[]])),ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};r.cg={};r.m={};
  // cg: nhan vat khoa rieng tung game; m: tung game mo toi man may (khong co la mo het). Khoa nhan vat kieu cu (chung) thi chia deu cho moi game
  for(const[g]of GK[0][3]){const a=[...new Set([...(Array.isArray(ob(o.cg)[g])?ob(o.cg)[g]:[]),...r.c])];if(a.length)r.cg[g]=a;const n=+ob(o.m)[g];if(n>0&&n<GMAN[g])r.m[g]=n}r.c=[];return r},gLN=()=>{const v=gLk();return[v.g,v.l,v.le,v.w,...Object.values(v.cg)].flat().length+Object.keys(v.m).length};
@@ -1303,6 +1303,8 @@ const gTv=()=>me?gMy?.top:GNT,gTa=()=>{const t=gTv();if(me)return avP(t.id,t.nam
 const LOCKI='M7 11V8a5 5 0 0110 0v3M5.500 11h13v9h-13z';
 const gMd=()=>me?gMyU&&(SV||gMyU===me?.id)&&gMy?.top?.right>0:GNT?.right>0;
 const gSeg=()=>{const v=gNg==='en'?'zh':'en',t=v==='en'?L('Tiếng Anh','英语'):L('Tiếng Trung','汉语');return `<button type="button" class="gng ${v}" data-a="gng" data-id="${v}" aria-label="${L('Đổi sang game','切换到')} ${t}"><i aria-hidden="true">${v==='en'?'En':'中'}</i><span>${t}</span></button>`};
+// Troi toi (18h-6h) thi thanh game o trang chu cung sang canh dem
+const gDem=()=>{const h=new Date().getHours();document.documentElement.toggleAttribute('data-dem',h<6||h>=18)};gDem();setInterval(gDem,3e4);document.addEventListener('visibilitychange',()=>document.hidden||gDem());
 const gBar=()=>LV.u||(gnTop(),0)?'':`<section class="lvb gcd"><i class="gcn" aria-hidden="true"><i class="may"></i><i class="di" style="--d:-${(Date.now()/1e3%720).toFixed(1)}s" aria-hidden="true"><i class="doi"></i><i class="ngo"></i></i></i>${gMd()&&(!me||gTv().id)?`<span class="gkl">${gTa()}<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M3 15.500L1.500 4.500 7.500 9 12 1.500 16.500 9l6-4.500L21 15.500z" fill="#ffc928" stroke="#8a4a00" stroke-width="1.600" stroke-linejoin="round"/></svg></span>`:''}<div><b>${gTen()}${gMd()?`<em>${so(gTv().right)} ${L('câu','题')} · ${so(gTv().score)} ${L('điểm','分')}</em>`:''}</b><small>${gAdm()&&gLN()&&!gMd()?L(`Đang khóa ${gLN()} mục`,`已锁定 ${gLN()} 项`):gMd()?`${L('Kỷ lục<i> trả lời đúng</i>: ','答对纪录：')}<strong>${esc(gTv().name||L('Một học viên','一位学员'))}</strong>`:gNg==='en'?L('Game học từ vựng A1-C1','A1-C1 英语词汇游戏'):L('Game học từ vựng HSK 1-4','HSK 1-4 词汇游戏')}</small></div>${gAdm()?vic('button type="button" data-a="gmk" class="vi gmk"',LOCKI,L('Khóa màn, nhân vật, binh khí','锁定玩法、角色、兵器')):''}${gSeg()}${ib2('gmgo','',PLAY,L('Mở','打开'),'cgm')}</section>`;
 const gHead=()=>{const B=(a,p,t)=>vic(`button type="button" data-a="${a}" class="vi"`,p,t);
   if(gfs())return (gKh&&!me?B('gfull','M6 6l12 12M18 6L6 18',L('Đóng','关闭')):B('gfull','M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',L('Thu nhỏ','退出全屏')))+(matchMedia('(pointer:coarse)').matches?B('grot','M4 12a8 8 0 0113.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 01-13.700 5.600L4 15.500M4 20v-4.500h4.500',L('Xoay dọc hoặc ngang','切换横竖屏')):'');

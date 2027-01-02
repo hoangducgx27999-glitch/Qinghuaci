@@ -1078,3 +1078,11 @@ html:is([data-gfs],[data-gro],[data-choi]) #dlg[data-noi]{display:none}}
 .xtm{display:flex;gap:8px;margin-top:10px}.xtm button{flex:1;border-radius:20px;min-height:40px}
 /* v192: anh bia video */
 .vgp .vbi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.vgp.chay .vbi{visibility:hidden}.vgp .vbm{filter:blur(6px);transform:scale(1.06)}.vgp:not(.on){background:#c9d6fb}[data-mode=dark] .vgp:not(.on){background:#1a2350}.vgp>.vgo{z-index:1}
+
+/* v218: troi toi thi thanh game sang canh dem: nen xanh tham, trang khuyet, sao */
+:root[data-dem] #app#app#app .gcd .gcn::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1.7px 1.7px at 8% 22%,#fff,transparent),radial-gradient(1.3px 1.3px at 17% 46%,#fff,transparent),radial-gradient(1.9px 1.9px at 29% 12%,#ffe9a8,transparent),radial-gradient(1.3px 1.3px at 41% 34%,#fff,transparent),radial-gradient(1.7px 1.7px at 50% 14%,#fff,transparent),radial-gradient(1.3px 1.3px at 57% 40%,#fff,transparent),radial-gradient(1.9px 1.9px at 72% 16%,#fff,transparent),radial-gradient(1.4px 1.4px at 84% 40%,#ffe9a8,transparent),linear-gradient(#0a1045f0,#15206ce0 45%,#0c1a4cb8)}
+:root[data-dem] #app#app#app .gcd .gcn::after{left:62%;right:auto;top:13px;z-index:1;width:26px;height:26px;background:transparent!important;box-shadow:inset -7px -4px 0 0 #fff0b8!important;filter:drop-shadow(0 0 8px #fff0b8aa);rotate:-14deg}
+@media(min-width:700px){:root[data-dem] #app#app#app .gcd .gcn::after{left:70%;top:20px;width:42px;height:42px;box-shadow:inset -11px -7px 0 0 #fff0b8!important}}
+html:root[data-dem] body #app#app#app .gcd :is(b,small){color:#f4f8ff;text-shadow:0 1px 3px #050a30,0 0 7px #050a30}html:root[data-dem] body #app#app#app .gcd small strong{color:#ffe04a}html:root[data-dem] body #app#app#app .gcd b em{background:#ffffff26;color:#fff0b8}
+:root[data-dem] #app#app#app .gcd .may{opacity:.22}:root[data-dem] #app#app#app .gcd .di{filter:brightness(.88)}
+:root[data-dem] #app#app#app .gcd .gcn{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent)!important;mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent)!important}
